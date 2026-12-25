@@ -17,7 +17,9 @@ import {
   View,
 } from 'react-native';
 
+import { BuyingGuide } from '@/components/BuyingGuide';
 import { PracticalCard } from '@/components/PracticalCard';
+import { getBuyingGuide } from '@/data/buyingGuide';
 import { placePhotos } from '@/data/photos';
 import { getPlace } from '@/data/places';
 import { formatDate, isValidVisitDate, NOTE_MAX, parseISODate, toISODate } from '@/lib/diary';
@@ -63,6 +65,10 @@ export default function PlaceScreen() {
   const { place, state } = found;
   const wanted = isWanted(place.id);
   const photos = placePhotos[place.id] ?? [];
+  const creditPhotos = [
+    ...photos,
+    ...getBuyingGuide(place).flatMap((p) => (p.photo ? [p.photo] : [])),
+  ].filter((photo, i, all) => all.findIndex((other) => other.link === photo.link) === i);
   const hero = photos[0];
   const gallery = photos.slice(1);
 
@@ -451,19 +457,12 @@ export default function PlaceScreen() {
           ))}
         </Section>
 
-        <Section title="🛍️ Authentic things to buy">
-          {place.buy.map((item) => (
-            <View key={item.name} style={styles.buyCard}>
-              <Text style={styles.buyName}>{item.name}</Text>
-              <Text style={styles.buyDesc}>{item.description}</Text>
-            </View>
-          ))}
-        </Section>
+        <BuyingGuide place={place} />
 
-        {photos.length > 0 && (
+        {creditPhotos.length > 0 && (
           <View style={styles.credits}>
             <Text style={styles.creditsTitle}>Photo credits (Wikimedia Commons)</Text>
-            {photos.map((photo, i) => (
+            {creditPhotos.map((photo, i) => (
               <Text key={i} style={styles.creditLine} onPress={() => Linking.openURL(photo.link)}>
                 {photo.caption}: {photo.credit}, {photo.license}
               </Text>
@@ -564,18 +563,6 @@ const styles = StyleSheet.create({
   galleryImage: { width: 240, height: 170, borderRadius: 14, backgroundColor: colors.border },
   galleryCaption: { fontSize: 13, color: colors.muted, marginTop: 6, lineHeight: 18 },
 
-  buyCard: {
-    backgroundColor: colors.card,
-    borderRadius: 14,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderLeftWidth: 4,
-    borderLeftColor: colors.primary,
-    padding: 14,
-    marginBottom: 10,
-  },
-  buyName: { fontSize: 16, fontWeight: '700', color: colors.text },
-  buyDesc: { fontSize: 14, color: colors.muted, marginTop: 4, lineHeight: 20 },
 
   note: { fontSize: 14, color: colors.muted, marginBottom: 10 },
   diary: {
