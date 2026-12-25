@@ -9,14 +9,17 @@ The first state covered is **Rajasthan**, with its top 10 places to visit.
 - **Browse by state:** places are organised as Country (India) › State › Places. Tap a state card on the Explore tab to open a dropdown of its places.
 - **Search:** find places by name, city or state.
 - **Place pages:** each place shows:
-  - a short summary
+  - a big photo and an exciting opening line
+  - "Did you know?" fun facts
   - its history
+  - a photo gallery
   - things to explore
   - authentic things to buy there (local crafts, including GI-tagged products where they apply)
 - **Mark as visited:** save a place to **My visited places**. The list stays on the phone after the app is closed.
 - **Memory photos:** on a visited place, add photos from your photo library.
   - Each photo can be up to **5 MB**. A clear message appears if a photo is too large.
   - Photos can be deleted at any time. Only the app's copy is removed; the original stays in your photo library.
+- **My experience:** on a visited place, write a short note about your visit (up to 300 characters). It's saved on the phone.
 - **Private by design:** there are no accounts, no uploads and no server. You never upload a photo to identify a place.
 
 ## Places in Rajasthan
@@ -33,6 +36,8 @@ The first state covered is **Rajasthan**, with its top 10 places to visit.
 | 8 | Pushkar | Pushkar, near Ajmer |
 | 9 | Dilwara Temples | Mount Abu |
 | 10 | Kumbhalgarh Fort | Rajsamand district, near Udaipur |
+
+Place photos come from [Wikimedia Commons](https://commons.wikimedia.org) under free licences (Creative Commons or public domain). Each photo's author and licence are credited at the bottom of its place page and listed in `src/data/photos.ts`.
 
 The history and facts were checked against public sources such as Wikipedia, Incredible India (Government of India), the Indian Culture portal and the Wildlife Institute of India. Where sources disagree on a date, the app gives a range or notes the difference.
 
@@ -74,7 +79,8 @@ src/
     place/[placeId].tsx   Place page: details, visited button, photos
   components/PlaceRow.tsx A place row used in lists
   data/places.ts          India › States › Places data
-  lib/visited.tsx         Saves visited places on the phone
+  data/photos.ts          Place photos and their credits (files in assets/places/)
+  lib/visited.tsx         Saves visited places and experience notes on the phone
   lib/photos.ts           Saves, checks (5 MB) and deletes photos
   lib/theme.ts            Colours
 ```
