@@ -50,7 +50,9 @@ export default function ExploreScreen() {
               asChild
             >
               <Pressable style={({ pressed }) => [styles.stateCard, pressed && { opacity: 0.8 }]}>
-                <Text style={styles.stateName}>{state.name}</Text>
+                <Text style={styles.stateName}>
+                  {state.icon} {state.name}
+                </Text>
                 <Text style={styles.stateTagline}>{state.tagline}</Text>
                 <Text style={styles.stateCount}>{state.places.length} places to visit ›</Text>
               </Pressable>
@@ -91,7 +93,7 @@ const styles = StyleSheet.create({
     padding: 20,
     marginBottom: 12,
   },
-  stateName: { fontSize: 26, fontWeight: '700', color: '#fff' },
+  stateName: { fontSize: 26, fontWeight: '700', color: '#000' },
   stateTagline: { fontSize: 15, color: '#FFE8D6', marginTop: 4 },
   stateCount: { fontSize: 14, color: '#fff', marginTop: 14, fontWeight: '600' },
   more: { fontSize: 14, color: colors.muted, textAlign: 'center', marginTop: 8 },

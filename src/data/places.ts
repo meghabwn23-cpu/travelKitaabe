@@ -20,6 +20,7 @@ export type State = {
   id: string;
   name: string;
   tagline: string;
+  icon: string;
   places: Place[];
 };
 
@@ -33,6 +34,7 @@ const rajasthan: State = {
   id: 'rajasthan',
   name: 'Rajasthan',
   tagline: 'Forts, palaces, deserts and lakes in the land of kings',
+  icon: '🏰',
   places: [
     {
       id: 'amber-fort',
