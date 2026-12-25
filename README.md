@@ -16,6 +16,7 @@ The first state covered is **Rajasthan**, with its top 10 places to visit.
   - things to explore
   - authentic things to buy there (local crafts, including GI-tagged products where they apply)
 - **Mark as visited:** save a place to your **Visited** list on the **My places** tab. It stays on the phone after the app is closed.
+- **Get directions:** one button on each place page opens directions in Apple Maps or Google Maps. If the Google Maps app isn't installed, Google Maps opens in the browser.
 - **Want to visit:** save places you'd love to see to a **Want to visit** list, next to Visited on the **My places** tab. Marking a place as visited moves it off this list, so a place is never on both.
 - **Travel diary:** on a visited place, keep a diary just for you:
   - a **visit date** picked from a calendar (it can't be in the future)
@@ -84,6 +85,7 @@ src/
   data/photos.ts          Place photos and their credits (files in assets/places/)
   lib/diary.ts            Travel diary rules (dates, notes, loading saved data)
   lib/wantToVisit.ts      Want to visit list rules
+  lib/maps.ts             Apple Maps and Google Maps directions links
   lib/visited.tsx         Saves visited places, diaries and the Want to visit list on the phone
   lib/photos.ts           Saves, checks (5 MB) and deletes photos
   lib/theme.ts            Colours
