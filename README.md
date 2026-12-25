@@ -16,10 +16,11 @@ The first state covered is **Rajasthan**, with its top 10 places to visit.
   - things to explore
   - authentic things to buy there (local crafts, including GI-tagged products where they apply)
 - **Mark as visited:** save a place to **My visited places**. The list stays on the phone after the app is closed.
-- **Memory photos:** on a visited place, add photos from your photo library.
-  - Each photo can be up to **5 MB**. A clear message appears if a photo is too large.
-  - Photos can be deleted at any time. Only the app's copy is removed; the original stays in your photo library.
-- **My experience:** on a visited place, write a short note about your visit (up to 300 characters). It's saved on the phone.
+- **Travel diary:** on a visited place, keep a diary just for you:
+  - a **visit date** picked from a calendar (it can't be in the future)
+  - a short **note** about your experience (up to 500 characters)
+  - **memory photos** from your photo library, up to **5 MB** each, with a clear message if a photo is too large
+  - change or delete any of these later; deleting always asks first. Deleting a photo removes only the app's copy; the original stays in your photo library.
 - **Private by design:** there are no accounts, no uploads and no server. You never upload a photo to identify a place.
 
 ## Places in Rajasthan
@@ -80,7 +81,8 @@ src/
   components/PlaceRow.tsx A place row used in lists
   data/places.ts          India › States › Places data
   data/photos.ts          Place photos and their credits (files in assets/places/)
-  lib/visited.tsx         Saves visited places and experience notes on the phone
+  lib/diary.ts            Travel diary rules (dates, notes, loading saved data)
+  lib/visited.tsx         Saves visited places and diaries on the phone
   lib/photos.ts           Saves, checks (5 MB) and deletes photos
   lib/theme.ts            Colours
 ```
