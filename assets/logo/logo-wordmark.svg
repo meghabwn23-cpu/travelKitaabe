@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 400" width="1400" height="400">
+  <rect width="1400" height="400" fill="#FBF7F2"/>
+  <g transform="translate(40 40) scale(0.3125)">
+    <rect width="1024" height="1024" rx="230" fill="#C2410C"/>
+    <g transform="translate(0 -20)"><g id="mark">
+  <!-- book cover -->
+  <path d="M176 616 Q344 556 512 624 Q680 556 848 616 L848 838 Q680 778 512 846 Q344 778 176 838 Z" fill="#7C2D12"/>
+  <!-- pages -->
+  <path d="M204 596 Q360 540 500 606 L500 808 Q360 744 204 800 Z" fill="#FBF7F2"/>
+  <path d="M524 606 Q664 540 820 596 L820 800 Q664 744 524 808 Z" fill="#FBF7F2"/>
+  <!-- spine shadow -->
+  <path d="M500 606 L524 606 L524 808 L500 808 Z" fill="#E7D8C9"/>
+  <!-- dotted travel route across both pages -->
+  <path d="M250 742 Q330 650 420 712 T 604 700 Q690 640 770 690" fill="none" stroke="#C2410C" stroke-width="18" stroke-linecap="round" stroke-dasharray="2 38"/>
+  <!-- map pin rising from the spine -->
+  <path d="M512 612 C476 548 384 486 384 384 A128 128 0 1 1 640 384 C640 486 548 548 512 612 Z" fill="#FBF7F2"/>
+  <circle cx="512" cy="384" r="54" fill="#C2410C"/>
+</g></g>
+  </g>
+  <text x="420" y="225" font-family="-apple-system, 'SF Pro Rounded', 'Helvetica Neue', Arial, sans-serif" font-size="128" font-weight="800" fill="#1F1A17">travel<tspan fill="#C2410C">Kitaabe</tspan></text>
+  <text x="424" y="300" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="44" font-weight="500" fill="#7A6E66">Stories of India's places</text>
+</svg>

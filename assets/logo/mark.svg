@@ -1,0 +1,15 @@
+<!-- travelKitaabe mark: an open book with a map pin rising from its spine and a dotted route across the pages. -->
+<g id="mark">
+  <!-- book cover -->
+  <path d="M176 616 Q344 556 512 624 Q680 556 848 616 L848 838 Q680 778 512 846 Q344 778 176 838 Z" fill="#7C2D12"/>
+  <!-- pages -->
+  <path d="M204 596 Q360 540 500 606 L500 808 Q360 744 204 800 Z" fill="#FBF7F2"/>
+  <path d="M524 606 Q664 540 820 596 L820 800 Q664 744 524 808 Z" fill="#FBF7F2"/>
+  <!-- spine shadow -->
+  <path d="M500 606 L524 606 L524 808 L500 808 Z" fill="#E7D8C9"/>
+  <!-- dotted travel route across both pages -->
+  <path d="M250 742 Q330 650 420 712 T 604 700 Q690 640 770 690" fill="none" stroke="#C2410C" stroke-width="18" stroke-linecap="round" stroke-dasharray="2 38"/>
+  <!-- map pin rising from the spine -->
+  <path d="M512 612 C476 548 384 486 384 384 A128 128 0 1 1 640 384 C640 486 548 548 512 612 Z" fill="#FBF7F2"/>
+  <circle cx="512" cy="384" r="54" fill="#C2410C"/>
+</g>
