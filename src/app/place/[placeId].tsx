@@ -17,6 +17,7 @@ import {
   View,
 } from 'react-native';
 
+import { PracticalCard } from '@/components/PracticalCard';
 import { placePhotos } from '@/data/photos';
 import { getPlace } from '@/data/places';
 import { formatDate, isValidVisitDate, NOTE_MAX, parseISODate, toISODate } from '@/lib/diary';
@@ -413,6 +414,8 @@ export default function PlaceScreen() {
             </View>
           ))}
         </View>
+
+        <PracticalCard placeId={place.id} />
 
         <Section title="📜 History">
           {place.history.map((p, i) => (
