@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo/wordmark.png" alt="travelKitaabe logo: an open book with a map pin" width="560"></p>
+
 # travelKitaabe 🏰
 
 An iOS travel guide app for exploring places in India, built with [Expo](https://expo.dev) and React Native. It runs in **Expo Go** and needs no login and no server: everything is stored on your phone.
@@ -111,3 +113,7 @@ npm test
 ## License
 
 See [LICENSE](LICENSE).
+
+## Logo
+
+The logo is an open book (*kitaab*) with a map pin rising from its spine and a dotted travel route across the pages. The source drawings are in `assets/logo/` as SVG files: `icon.svg` (app icon), `mark-only.svg` (the mark on a transparent background) and `logo-wordmark.svg` (the mark with the name).
