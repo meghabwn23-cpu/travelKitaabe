@@ -1,0 +1,39 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Overview
+
+travelKitaabe is an iOS travel guide app for India, built with Expo SDK 58, Expo Router and TypeScript. It must keep running in **Expo Go**, with no login and no server: all data stays on the phone. Read `AGENTS.md` for the Expo rules (check the SDK 58 docs before using any Expo API, and install packages with `npx @expo/agent-cli install`).
+
+## Commands
+
+- Start the app: `npx expo start`, then scan the QR code with the iPhone Camera. Both the computer and Expo Go must be signed in to the same Expo account.
+- Type check: `npx @expo/agent-cli typecheck` (or `npx tsc --noEmit`). Run it before every commit.
+- Check the iOS bundle builds while the dev server is running: `curl -s -o /dev/null -w "%{http_code}\n" "http://localhost:8081/node_modules/expo-router/entry.bundle?platform=ios&dev=true"` should print `200`.
+- There is no Xcode on the development Mac, so there is no simulator. The user tests on their iPhone in Expo Go.
+- `npx @expo/agent-cli lint` currently fails to install ESLint (dependency conflict). If it adds `eslint` entries to `package.json` without installing them, remove those entries.
+
+## Saving work to Git and GitHub
+
+Commit and push regularly while working, so that no work is ever lost and any earlier version can be restored. This is standing permission: do not ask before each commit or push.
+
+- Commit each new feature or fix as soon as it is finished and the type check passes, and push to `origin main` straight after. Do not save up several changes for the end of a session.
+- For larger work, commit and push at each step that leaves the app working.
+- Keep each commit to one change, with a short message that says what it does, such as `Add places dropdown` or `Fix photo delete`.
+- When a feature changes what the app does, update `README.md` in its own commit.
+- Commit with the GitHub no-reply email set in this repository (`371057935+meghabwn23-cpu@users.noreply.github.com`), never a personal address. Never commit passwords, keys or `.env` files.
+- Before ending a session, run `git status -sb` and make sure nothing is uncommitted or unpushed.
+- If a push fails, say so and fix it. Work that is only on the laptop is not backed up.
+- To go back to an earlier version, use `git revert` so the history is kept. Ask before force-pushing, discarding uncommitted work, or making the repository public.
+
+The repository is private: https://github.com/meghabwn23-cpu/travelKitaabe
+
+## Architecture
+
+- **Screens** live in `src/app/` (Expo Router: each file is a screen). The root `_layout.tsx` is a Stack wrapping the `VisitedProvider`; `(tabs)/` holds the Explore and Visited tabs; `place/[placeId].tsx` is the place page.
+- **Data** is in `src/data/places.ts`, shaped Country › State › Places. A new state is a new entry in `india.states` with `id`, `name`, `tagline`, `icon` and `places`; it then appears on Explore and in search. Keep existing place `id`s unchanged, because saved visits and photo folders are keyed by them.
+- **Facts**: check history and shopping details against reliable public sources before adding them. Where sources disagree, give a range or say so rather than picking one.
+- **Visited places** (`src/lib/visited.tsx`) are saved in AsyncStorage under the key `travelKitaabe.visited.v1` as `{ [placeId]: { visitedAt, photos } }`.
+- **Photos** (`src/lib/photos.ts`) are copied into `Paths.document/memories/<placeId>/`. Only file names are stored, because the iOS Documents path can change after an app update. The 5 MB limit is `MAX_PHOTO_BYTES`; a photo over it is refused with a clear message. Unmarking a place deletes its photos.
+- Users never upload a photo to identify a place; photos are only memories on visited places.
