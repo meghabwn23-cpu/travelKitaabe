@@ -28,8 +28,8 @@ export default function TabLayout() {
       <Tabs.Screen
         name="visited"
         options={{
-          title: 'My visited places',
-          tabBarLabel: 'Visited',
+          title: 'My places',
+          tabBarLabel: 'My places',
           tabBarIcon: ({ color }) => <TabIcon symbol="📍" color={color} />,
         }}
       />

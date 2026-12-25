@@ -6,8 +6,9 @@ import { colors } from '@/lib/theme';
 import { useVisited } from '@/lib/visited';
 
 export function PlaceRow({ place, subtitle }: { place: Place; subtitle?: string }) {
-  const { isVisited } = useVisited();
+  const { isVisited, isWanted } = useVisited();
   const visited = isVisited(place.id);
+  const wanted = !visited && isWanted(place.id);
   return (
     <Link href={{ pathname: '/place/[placeId]', params: { placeId: place.id } }} asChild>
       <Pressable style={({ pressed }) => [styles.row, pressed && styles.pressed]}>
@@ -21,6 +22,11 @@ export function PlaceRow({ place, subtitle }: { place: Place; subtitle?: string 
         {visited && (
           <View style={styles.badge}>
             <Text style={styles.badgeText}>✓ Visited</Text>
+          </View>
+        )}
+        {wanted && (
+          <View style={[styles.badge, styles.wantBadge]}>
+            <Text style={[styles.badgeText, styles.wantBadgeText]}>♥ Want</Text>
           </View>
         )}
         <Text style={styles.chevron}>›</Text>
@@ -52,5 +58,7 @@ const styles = StyleSheet.create({
     paddingVertical: 3,
   },
   badgeText: { fontSize: 12, color: colors.success, fontWeight: '600' },
+  wantBadge: { backgroundColor: colors.primarySoft },
+  wantBadgeText: { color: colors.primary },
   chevron: { fontSize: 24, color: colors.muted },
 });

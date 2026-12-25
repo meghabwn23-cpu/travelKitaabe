@@ -12,7 +12,7 @@ export default function ExploreScreen() {
   const results = useMemo(() => searchPlaces(query), [query]);
   const searching = query.trim().length > 0;
   const [openStateId, setOpenStateId] = useState<string | null>(null);
-  const { isVisited } = useVisited();
+  const { isVisited, isWanted } = useVisited();
 
   return (
     <ScrollView
@@ -83,7 +83,7 @@ export default function ExploreScreen() {
                           <View style={{ flex: 1 }}>
                             <Text style={styles.dropdownName}>
                               {i + 1}. {place.name}
-                              {isVisited(place.id) ? '  ✓' : ''}
+                              {isVisited(place.id) ? '  ✓' : isWanted(place.id) ? '  ♥' : ''}
                             </Text>
                             <Text style={styles.dropdownCity}>{place.city}</Text>
                           </View>

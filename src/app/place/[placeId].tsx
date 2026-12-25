@@ -36,6 +36,9 @@ export default function PlaceScreen() {
     deleteNote,
     setVisitDate,
     deleteVisitDate,
+    isWanted,
+    addToWant,
+    removeFromWant,
   } = useVisited();
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ kind: 'error' | 'info'; text: string } | null>(null);
@@ -54,6 +57,7 @@ export default function PlaceScreen() {
     return <Text style={styles.missing}>Place not found.</Text>;
   }
   const { place, state } = found;
+  const wanted = isWanted(place.id);
   const photos = placePhotos[place.id] ?? [];
   const hero = photos[0];
   const gallery = photos.slice(1);
@@ -68,7 +72,7 @@ export default function PlaceScreen() {
     const extraText = extras.length
       ? ` Your diary (${extras.join(', ')}) will also be deleted.`
       : '';
-    Alert.alert('Remove from visited?', `${place.name} will be removed from My visited places.${extraText}`, [
+    Alert.alert('Remove from visited?', `${place.name} will be removed from your Visited list.${extraText}`, [
       { text: 'Cancel', style: 'cancel' },
       { text: 'Remove', style: 'destructive', onPress: () => unmarkVisited(place.id) },
     ]);
@@ -217,6 +221,22 @@ export default function PlaceScreen() {
               disabled={!loaded}
             >
               <Text style={[styles.buttonText, { color: '#fff' }]}>Mark as visited</Text>
+            </Pressable>
+            <Pressable
+              style={({ pressed }) => [
+                styles.button,
+                wanted ? styles.wantedButton : styles.wantButton,
+                (pressed || !loaded) && { opacity: 0.6 },
+              ]}
+              onPress={() => (wanted ? removeFromWant(place.id) : addToWant(place.id))}
+              disabled={!loaded}
+              accessibilityRole="button"
+              accessibilityState={{ selected: wanted }}
+            >
+              <Text style={[styles.buttonText, { color: colors.primary }]}>
+                {wanted ? '♥ On your Want to visit list' : '♡ Want to visit'}
+              </Text>
+              {wanted && <Text style={styles.buttonHint}>Tap to remove</Text>}
             </Pressable>
             <Text style={styles.markHint}>Been here? Mark it to start your travel diary.</Text>
           </>
@@ -447,6 +467,8 @@ const styles = StyleSheet.create({
 
   button: { borderRadius: 14, paddingVertical: 14, alignItems: 'center', marginTop: 18 },
   markButton: { backgroundColor: colors.primary },
+  wantButton: { backgroundColor: colors.card, borderWidth: 1.5, borderColor: colors.primary, marginTop: 10 },
+  wantedButton: { backgroundColor: colors.primarySoft, borderWidth: 1.5, borderColor: colors.primary, marginTop: 10 },
   visitedButton: { backgroundColor: colors.successSoft, borderWidth: 1, borderColor: '#BBF7D0' },
   buttonText: { fontSize: 17, fontWeight: '600' },
   buttonHint: { fontSize: 12, color: colors.muted, marginTop: 2 },
