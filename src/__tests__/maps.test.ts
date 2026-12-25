@@ -1,0 +1,63 @@
+import { Linking } from 'react-native';
+
+import { india } from '@/data/places';
+import { appleMapsUrl, googleMapsAppUrl, googleMapsWebUrl, openDirections } from '@/lib/maps';
+
+const allPlaces = india.states.flatMap((s) => s.places);
+const amber = allPlaces.find((p) => p.id === 'amber-fort')!.location;
+
+describe('map links', () => {
+  it('builds an Apple Maps directions link', () => {
+    expect(appleMapsUrl(amber)).toBe('https://maps.apple.com/?daddr=26.9859,75.8507&dirflg=d');
+  });
+
+  it('builds a Google Maps app link', () => {
+    expect(googleMapsAppUrl(amber)).toBe('comgooglemaps://?daddr=26.9859,75.8507&directionsmode=driving');
+  });
+
+  it('builds a Google Maps web link', () => {
+    expect(googleMapsWebUrl(amber)).toBe(
+      'https://www.google.com/maps/dir/?api=1&destination=26.9859,75.8507&travelmode=driving',
+    );
+  });
+});
+
+describe('place locations', () => {
+  it.each(allPlaces.map((p) => [p.id, p.location] as const))('%s is inside Rajasthan', (_id, loc) => {
+    // Rough box around Rajasthan.
+    expect(loc.lat).toBeGreaterThan(23);
+    expect(loc.lat).toBeLessThan(30.2);
+    expect(loc.lng).toBeGreaterThan(69.4);
+    expect(loc.lng).toBeLessThan(78.3);
+    expect(loc.label).toBeTruthy();
+  });
+
+  it('gives every place its own location', () => {
+    const keys = allPlaces.map((p) => `${p.location.lat},${p.location.lng}`);
+    expect(new Set(keys).size).toBe(keys.length);
+  });
+});
+
+describe('opening directions', () => {
+  const openURL = jest.spyOn(Linking, 'openURL');
+  afterEach(() => openURL.mockReset());
+
+  it('opens Apple Maps', async () => {
+    openURL.mockResolvedValue(undefined);
+    await openDirections(amber, 'apple');
+    expect(openURL).toHaveBeenCalledWith(appleMapsUrl(amber));
+  });
+
+  it('opens the Google Maps app when it is installed', async () => {
+    openURL.mockResolvedValue(undefined);
+    await openDirections(amber, 'google');
+    expect(openURL).toHaveBeenCalledTimes(1);
+    expect(openURL).toHaveBeenCalledWith(googleMapsAppUrl(amber));
+  });
+
+  it('falls back to Google Maps in the browser when the app is missing', async () => {
+    openURL.mockRejectedValueOnce(new Error('Unable to open URL')).mockResolvedValue(undefined);
+    await openDirections(amber, 'google');
+    expect(openURL).toHaveBeenLastCalledWith(googleMapsWebUrl(amber));
+  });
+});

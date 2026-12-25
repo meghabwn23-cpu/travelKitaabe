@@ -6,12 +6,20 @@ export type BuyItem = {
   description: string;
 };
 
+export type MapLocation = {
+  lat: number;
+  lng: number;
+  /** What the directions lead to, shown under the button. */
+  label: string;
+};
+
 export type Place = {
   id: string;
   name: string;
   city: string;
   summary: string;
   hook: string;
+  location: MapLocation;
   didYouKnow: string[];
   history: string[];
   explore: string[];
@@ -43,6 +51,7 @@ const rajasthan: State = {
       name: 'Amber Fort',
       city: 'Amer, near Jaipur',
       summary: 'A hilltop fort-palace of red sandstone and marble above Maota Lake.',
+      location: { lat: 26.9859, lng: 75.8507, label: "Amber Fort, Amer" },
       hook: "Climb up to a grand hilltop palace where walls covered in tiny mirrors sparkle like a starry sky.",
       didYouKnow: ["Amer was the Kachwaha capital for more than a century before Jaipur was even built.", "The fort is part of a UNESCO World Heritage Site, along with five other Rajasthan hill forts."],
       history: [
@@ -79,6 +88,7 @@ const rajasthan: State = {
       name: 'Hawa Mahal',
       city: 'Jaipur',
       summary: 'The “Palace of Winds”, a honeycomb façade of pink sandstone in the old city.',
+      location: { lat: 26.9239, lng: 75.8267, label: "Hawa Mahal, Jaipur" },
       hook: "Stand in front of Jaipur’s pink “Palace of Winds” and count the windows. Spoiler: there are 953 of them!",
       didYouKnow: ["Royal women watched festivals through the latticed windows without being seen.", "All those little windows let breezes flow through, which is how it got its name."],
       history: [
@@ -113,6 +123,7 @@ const rajasthan: State = {
       name: 'City Palace',
       city: 'Udaipur',
       summary: 'A vast palace complex rising above the east bank of Lake Pichola.',
+      location: { lat: 24.576, lng: 73.683, label: "City Palace, Udaipur" },
       hook: "A dreamy white palace floating above Lake Pichola, where Maharanas kept building for about 400 years.",
       didYouKnow: ["Legend says a sage meditating on this hill told Udai Singh II to build his capital here.", "It’s really many palaces joined together, each added by a later Maharana."],
       history: [
@@ -147,6 +158,7 @@ const rajasthan: State = {
       name: 'Mehrangarh Fort',
       city: 'Jodhpur',
       summary: 'A towering fort on a rocky hill above the blue houses of Jodhpur.',
+      location: { lat: 26.29806, lng: 73.01889, label: "Mehrangarh Fort, Jodhpur" },
       hook: "A giant fort towering over the blue city of Jodhpur. The views from the ramparts are breathtaking!",
       didYouKnow: ["Rao Jodha founded both the fort and the city of Jodhpur in 1459.", "The fort stands on a hill about 120 metres above the city."],
       history: [
@@ -182,6 +194,7 @@ const rajasthan: State = {
       name: 'Jaisalmer Fort',
       city: 'Jaisalmer',
       summary: 'The golden “Sonar Quila”, a living fort of yellow sandstone in the Thar Desert.',
+      location: { lat: 26.9127, lng: 70.9126, label: "Jaisalmer Fort" },
       hook: "A golden fort that glows like honey at sunset, and people still live inside it today!",
       didYouKnow: ["Around 3,000 people live, work and run shops inside its walls.", "Seven carved Jain temples hide in its narrow lanes."],
       history: [
@@ -218,6 +231,7 @@ const rajasthan: State = {
       name: 'Chittorgarh Fort',
       city: 'Chittorgarh',
       summary: 'One of India’s largest forts, a symbol of Rajput courage and sacrifice.',
+      location: { lat: 24.88722, lng: 74.64694, label: "Chittorgarh Fort" },
       hook: "Walk through centuries of Rajput courage at one of the largest forts in India.",
       didYouKnow: ["Rana Kumbha built the Vijay Stambh to celebrate a victory in the 1440s.", "After Akbar’s siege of 1567–68, Mewar’s capital moved to Udaipur."],
       history: [
@@ -254,6 +268,7 @@ const rajasthan: State = {
       name: 'Ranthambore National Park',
       city: 'Sawai Madhopur',
       summary: 'One of the best places in India to see wild tigers, with a 1,000-year-old fort inside.',
+      location: { lat: 26.02038, lng: 76.455, label: "Ranthambore Fort, inside the national park" },
       hook: "Jungle, lakes, ancient ruins and, if you’re lucky, a tiger strolling right past your jeep!",
       didYouKnow: ["Ranthambore was among India’s first nine Project Tiger reserves in 1973.", "There is a fort more than 1,000 years old inside the park."],
       history: [
@@ -288,6 +303,7 @@ const rajasthan: State = {
       name: 'Pushkar',
       city: 'Pushkar, near Ajmer',
       summary: 'A holy lakeside town of ghats and temples, home to a rare Brahma temple.',
+      location: { lat: 26.48722, lng: 74.55417, label: "Brahma Temple and Pushkar Lake" },
       hook: "A magical lakeside town of 52 ghats, glowing evening aartis and one of the world’s rare Brahma temples.",
       didYouKnow: ["Legend says the lake formed where a lotus fell from Lord Brahma’s hand.", "Every Kartik month the town fills up for the famous Pushkar Camel Fair."],
       history: [
@@ -323,6 +339,7 @@ const rajasthan: State = {
       name: 'Dilwara Temples',
       city: 'Mount Abu',
       summary: 'Five Jain temples famed for some of the finest marble carving in India.',
+      location: { lat: 24.60931, lng: 72.72306, label: "Dilwara Temples, Mount Abu" },
       hook: "Plain on the outside, jaw-dropping on the inside: marble carved so finely it looks like lace.",
       didYouKnow: ["The oldest temple, Vimal Vasahi, was built by 1031, almost 1,000 years ago.", "Photography isn’t allowed inside, so take the time to soak it all in."],
       history: [
@@ -354,6 +371,7 @@ const rajasthan: State = {
       name: 'Kumbhalgarh Fort',
       city: 'Rajsamand district, near Udaipur',
       summary: 'A mountain fort whose walls run for about 36 km through the Aravalli hills.',
+      location: { lat: 25.14889, lng: 73.58028, label: "Kumbhalgarh Fort" },
       hook: "Walk along the “Great Wall of India”, a fort wall that snakes about 36 km over the Aravalli hills.",
       didYouKnow: ["Maharana Pratap, Mewar’s most famous warrior king, was born here in 1540.", "More than 300 old temples stand inside the fort walls."],
       history: [
