@@ -4,9 +4,11 @@ import * as ImagePicker from 'expo-image-picker';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { ReactNode, useEffect, useState } from 'react';
 import {
+  ActionSheetIOS,
   ActivityIndicator,
   Alert,
   Linking,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -18,6 +20,7 @@ import {
 import { placePhotos } from '@/data/photos';
 import { getPlace } from '@/data/places';
 import { formatDate, isValidVisitDate, NOTE_MAX, parseISODate, toISODate } from '@/lib/diary';
+import { MapsApp, openDirections } from '@/lib/maps';
 import { formatMB, MAX_PHOTO_BYTES, photoUri, PhotoTooLargeError, savePhoto } from '@/lib/photos';
 import { colors } from '@/lib/theme';
 import { useVisited } from '@/lib/visited';
@@ -132,6 +135,34 @@ export default function PlaceScreen() {
 
   const noteChanged = draft.trim() !== savedNote;
 
+  const openIn = (app: MapsApp) => {
+    openDirections(place.location, app).catch(() =>
+      Alert.alert('Could not open maps', 'Please check that a maps app or web browser is available.'),
+    );
+  };
+
+  const chooseMapsApp = () => {
+    if (Platform.OS === 'ios') {
+      ActionSheetIOS.showActionSheetWithOptions(
+        {
+          title: `Directions to ${place.name}`,
+          options: ['Apple Maps', 'Google Maps', 'Cancel'],
+          cancelButtonIndex: 2,
+        },
+        (i) => {
+          if (i === 0) openIn('apple');
+          if (i === 1) openIn('google');
+        },
+      );
+    } else {
+      Alert.alert(`Directions to ${place.name}`, 'Open in:', [
+        { text: 'Apple Maps', onPress: () => openIn('apple') },
+        { text: 'Google Maps', onPress: () => openIn('google') },
+        { text: 'Cancel', style: 'cancel' },
+      ]);
+    }
+  };
+
   const startEditDate = () => {
     setDateError(null);
     setPendingDate((record?.visitDate && parseISODate(record.visitDate)) || new Date());
@@ -203,6 +234,16 @@ export default function PlaceScreen() {
         )}
 
         <Text style={styles.hook}>{place.hook}</Text>
+
+        <Pressable
+          style={({ pressed }) => [styles.directionsBtn, pressed && { opacity: 0.7 }]}
+          onPress={chooseMapsApp}
+          accessibilityRole="button"
+          accessibilityHint="Choose Apple Maps or Google Maps"
+        >
+          <Text style={styles.directionsText}>📍 Get directions</Text>
+          <Text style={styles.directionsTo}>To {place.location.label}</Text>
+        </Pressable>
 
         {record ? (
           <Pressable style={[styles.button, styles.visitedButton]} onPress={confirmUnmark}>
@@ -465,6 +506,18 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
 
+  directionsBtn: {
+    marginTop: 16,
+    borderRadius: 14,
+    paddingVertical: 12,
+    paddingHorizontal: 14,
+    backgroundColor: colors.card,
+    borderWidth: 1,
+    borderColor: colors.border,
+    alignItems: 'center',
+  },
+  directionsText: { fontSize: 17, fontWeight: '700', color: colors.primary },
+  directionsTo: { fontSize: 13, color: colors.muted, marginTop: 2 },
   button: { borderRadius: 14, paddingVertical: 14, alignItems: 'center', marginTop: 18 },
   markButton: { backgroundColor: colors.primary },
   wantButton: { backgroundColor: colors.card, borderWidth: 1.5, borderColor: colors.primary, marginTop: 10 },
