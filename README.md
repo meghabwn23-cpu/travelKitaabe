@@ -1,0 +1,94 @@
+# travelKitaabe 🏰
+
+An iOS travel guide app for exploring places in India, built with [Expo](https://expo.dev) and React Native. It runs in **Expo Go** and needs no login and no server: everything is stored on your phone.
+
+The first state covered is **Rajasthan**, with its top 10 places to visit.
+
+## Features
+
+- **Browse by state:** places are organised as Country (India) › State › Places. Tap a state card on the Explore tab to open a dropdown of its places.
+- **Search:** find places by name, city or state.
+- **Place pages:** each place shows:
+  - a short summary
+  - its history
+  - things to explore
+  - authentic things to buy there (local crafts, including GI-tagged products where they apply)
+- **Mark as visited:** save a place to **My visited places**. The list stays on the phone after the app is closed.
+- **Memory photos:** on a visited place, add photos from your photo library.
+  - Each photo can be up to **5 MB**. A clear message appears if a photo is too large.
+  - Photos can be deleted at any time. Only the app's copy is removed; the original stays in your photo library.
+- **Private by design:** there are no accounts, no uploads and no server. You never upload a photo to identify a place.
+
+## Places in Rajasthan
+
+| # | Place | Location |
+|---|-------|----------|
+| 1 | Amber Fort | Amer, near Jaipur |
+| 2 | Hawa Mahal | Jaipur |
+| 3 | City Palace | Udaipur |
+| 4 | Mehrangarh Fort | Jodhpur |
+| 5 | Jaisalmer Fort | Jaisalmer |
+| 6 | Chittorgarh Fort | Chittorgarh |
+| 7 | Ranthambore National Park | Sawai Madhopur |
+| 8 | Pushkar | Pushkar, near Ajmer |
+| 9 | Dilwara Temples | Mount Abu |
+| 10 | Kumbhalgarh Fort | Rajsamand district, near Udaipur |
+
+The history and facts were checked against public sources such as Wikipedia, Incredible India (Government of India), the Indian Culture portal and the Wildlife Institute of India. Where sources disagree on a date, the app gives a range or notes the difference.
+
+## Run it on your iPhone
+
+You need [Node.js](https://nodejs.org), the **Expo Go** app from the App Store, and a free [Expo account](https://expo.dev/signup).
+
+```sh
+git clone https://github.com/meghabwn23-cpu/travelKitaabe.git
+cd travelKitaabe
+npm install
+npx expo login        # sign in with your Expo account
+npx expo start
+```
+
+Then:
+
+1. Sign in to Expo Go on your iPhone with the same Expo account.
+2. Make sure your iPhone and computer are on the same Wi-Fi.
+3. Scan the QR code shown in the terminal with the iPhone Camera app.
+
+## Tech stack
+
+- [Expo SDK 58](https://docs.expo.dev) with TypeScript
+- [Expo Router](https://docs.expo.dev/router/introduction/) for screens and tabs
+- [AsyncStorage](https://docs.expo.dev/versions/latest/sdk/async-storage/) to save the visited places list
+- [expo-file-system](https://docs.expo.dev/versions/latest/sdk/filesystem/) to keep memory photos in the app's own storage
+- [expo-image-picker](https://docs.expo.dev/versions/latest/sdk/imagepicker/) to choose photos
+- [expo-image](https://docs.expo.dev/versions/latest/sdk/image/) to show photos
+
+## Project structure
+
+```
+src/
+  app/                    Screens (Expo Router: each file is a screen)
+    _layout.tsx           Root navigation
+    (tabs)/index.tsx      Explore tab: search and state dropdown
+    (tabs)/visited.tsx    My visited places tab
+    place/[placeId].tsx   Place page: details, visited button, photos
+  components/PlaceRow.tsx A place row used in lists
+  data/places.ts          India › States › Places data
+  lib/visited.tsx         Saves visited places on the phone
+  lib/photos.ts           Saves, checks (5 MB) and deletes photos
+  lib/theme.ts            Colours
+```
+
+## Adding a new state
+
+Open `src/data/places.ts`, create a new state in the same shape as `rajasthan` (`id`, `name`, `tagline`, `icon`, `places`), and add it to `india.states`. It then shows up on the Explore tab and in search automatically.
+
+## Type check
+
+```sh
+npx tsc --noEmit
+```
+
+## License
+
+See [LICENSE](LICENSE).
