@@ -1,17 +1,13 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 
+import { cleanNote, isValidVisitDate, normalizeVisited, toISODate, VisitedMap, VisitRecord } from './diary';
 import { deleteAllPhotos, deletePhoto } from './photos';
 
+export type { VisitRecord } from './diary';
+
+// Keep this key: it holds everything saved since the first version.
 const STORAGE_KEY = 'travelKitaabe.visited.v1';
-
-export type VisitRecord = {
-  visitedAt: string; // ISO date
-  photos: string[]; // saved file names
-  note?: string; // short experience written by the user
-};
-
-type VisitedMap = Record<string, VisitRecord>;
 
 type VisitedContextValue = {
   loaded: boolean;
@@ -22,6 +18,10 @@ type VisitedContextValue = {
   addPhoto: (placeId: string, fileName: string) => void;
   removePhoto: (placeId: string, fileName: string) => void;
   setNote: (placeId: string, note: string) => void;
+  deleteNote: (placeId: string) => void;
+  /** Returns false (and changes nothing) if the date is invalid or in the future. */
+  setVisitDate: (placeId: string, isoDate: string) => boolean;
+  deleteVisitDate: (placeId: string) => void;
 };
 
 const VisitedContext = createContext<VisitedContextValue | null>(null);
@@ -29,25 +29,38 @@ const VisitedContext = createContext<VisitedContextValue | null>(null);
 export function VisitedProvider({ children }: { children: ReactNode }) {
   const [visited, setVisited] = useState<VisitedMap>({});
   const [loaded, setLoaded] = useState(false);
+  const current = useRef<VisitedMap>({});
+  const ready = useRef(false);
 
   useEffect(() => {
     AsyncStorage.getItem(STORAGE_KEY)
       .then((raw) => {
-        if (raw) setVisited(JSON.parse(raw) as VisitedMap);
+        const data = normalizeVisited(raw ? JSON.parse(raw) : {});
+        current.current = data;
+        setVisited(data);
       })
       .catch((e) => console.warn('Could not load visited places', e))
-      .finally(() => setLoaded(true));
+      .finally(() => {
+        ready.current = true;
+        setLoaded(true);
+      });
   }, []);
 
-  // Update state and save to the phone in one step.
-  const update = useCallback((fn: (prev: VisitedMap) => VisitedMap) => {
-    setVisited((prev) => {
-      const next = fn(prev);
-      AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(next)).catch((e) =>
-        console.warn('Could not save visited places', e),
-      );
-      return next;
-    });
+  // Change one record, then save. Ignored until saved data has loaded,
+  // so an early tap can never overwrite what is on the phone.
+  const update = useCallback((id: string, fn: (rec: VisitRecord | undefined) => VisitRecord | undefined) => {
+    if (!ready.current) return;
+    const prev = current.current;
+    const nextRec = fn(prev[id]);
+    if (nextRec === prev[id]) return;
+    const next = { ...prev };
+    if (nextRec) next[id] = nextRec;
+    else delete next[id];
+    current.current = next;
+    setVisited(next);
+    AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(next)).catch((e) =>
+      console.warn('Could not save visited places', e),
+    );
   }, []);
 
   const value = useMemo<VisitedContextValue>(
@@ -56,36 +69,37 @@ export function VisitedProvider({ children }: { children: ReactNode }) {
       visited,
       isVisited: (id) => id in visited,
       markVisited: (id) =>
-        update((prev) =>
-          id in prev ? prev : { ...prev, [id]: { visitedAt: new Date().toISOString(), photos: [] } },
-        ),
+        update(id, (rec) => rec ?? { visitedAt: new Date().toISOString(), visitDate: toISODate(new Date()), photos: [] }),
       unmarkVisited: (id) => {
+        if (!ready.current) return;
         deleteAllPhotos(id);
-        update((prev) => {
-          const { [id]: _removed, ...rest } = prev;
-          return rest;
-        });
+        update(id, () => undefined);
       },
-      addPhoto: (id, fileName) =>
-        update((prev) => {
-          const rec = prev[id];
-          if (!rec) return prev;
-          return { ...prev, [id]: { ...rec, photos: [...rec.photos, fileName] } };
-        }),
+      addPhoto: (id, fileName) => update(id, (rec) => rec && { ...rec, photos: [...rec.photos, fileName] }),
       removePhoto: (id, fileName) => {
+        if (!ready.current) return;
         deletePhoto(id, fileName);
-        update((prev) => {
-          const rec = prev[id];
-          if (!rec) return prev;
-          return { ...prev, [id]: { ...rec, photos: rec.photos.filter((f) => f !== fileName) } };
-        });
+        update(id, (rec) => rec && { ...rec, photos: rec.photos.filter((f) => f !== fileName) });
       },
       setNote: (id, note) =>
-        update((prev) => {
-          const rec = prev[id];
-          if (!rec) return prev;
-          return { ...prev, [id]: { ...rec, note: note.trim() ? note.trim() : undefined } };
+        update(id, (rec) => {
+          if (!rec) return rec;
+          const { note: _old, ...rest } = rec;
+          const cleaned = cleanNote(note);
+          return cleaned ? { ...rest, note: cleaned } : rest;
         }),
+      deleteNote: (id) =>
+        update(id, (rec) => {
+          if (!rec) return rec;
+          const { note: _old, ...rest } = rec;
+          return rest;
+        }),
+      setVisitDate: (id, isoDate) => {
+        if (!isValidVisitDate(isoDate)) return false;
+        update(id, (rec) => rec && { ...rec, visitDate: isoDate });
+        return true;
+      },
+      deleteVisitDate: (id) => update(id, (rec) => rec && { ...rec, visitDate: null }),
     }),
     [loaded, visited, update],
   );
