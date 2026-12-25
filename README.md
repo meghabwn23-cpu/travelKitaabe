@@ -89,10 +89,11 @@ src/
 
 Open `src/data/places.ts`, create a new state in the same shape as `rajasthan` (`id`, `name`, `tagline`, `icon`, `places`), and add it to `india.states`. It then shows up on the Explore tab and in search automatically.
 
-## Type check
+## Type check and tests
 
 ```sh
-npx tsc --noEmit
+npm run typecheck
+npm test
 ```
 
 ## License
