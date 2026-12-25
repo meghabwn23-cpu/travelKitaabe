@@ -8,6 +8,7 @@ const STORAGE_KEY = 'travelKitaabe.visited.v1';
 export type VisitRecord = {
   visitedAt: string; // ISO date
   photos: string[]; // saved file names
+  note?: string; // short experience written by the user
 };
 
 type VisitedMap = Record<string, VisitRecord>;
@@ -20,6 +21,7 @@ type VisitedContextValue = {
   unmarkVisited: (placeId: string) => void;
   addPhoto: (placeId: string, fileName: string) => void;
   removePhoto: (placeId: string, fileName: string) => void;
+  setNote: (placeId: string, note: string) => void;
 };
 
 const VisitedContext = createContext<VisitedContextValue | null>(null);
@@ -78,6 +80,12 @@ export function VisitedProvider({ children }: { children: ReactNode }) {
           return { ...prev, [id]: { ...rec, photos: rec.photos.filter((f) => f !== fileName) } };
         });
       },
+      setNote: (id, note) =>
+        update((prev) => {
+          const rec = prev[id];
+          if (!rec) return prev;
+          return { ...prev, [id]: { ...rec, note: note.trim() ? note.trim() : undefined } };
+        }),
     }),
     [loaded, visited, update],
   );
