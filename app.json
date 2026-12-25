@@ -30,7 +30,8 @@
         {
           "photosPermission": "travelKitaabe lets you choose memory photos for the places you have visited."
         }
-      ]
+      ],
+      "@react-native-community/datetimepicker"
     ],
     "scheme": "travelkitaabe"
   }

@@ -3,6 +3,7 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { PlaceRow } from '@/components/PlaceRow';
 import { getPlace } from '@/data/places';
+import { formatDate } from '@/lib/diary';
 import { colors } from '@/lib/theme';
 import { useVisited } from '@/lib/visited';
 
@@ -12,7 +13,9 @@ export default function VisitedScreen() {
   const entries = Object.entries(visited)
     .map(([id, rec]) => ({ found: getPlace(id), rec }))
     .filter((e): e is { found: NonNullable<ReturnType<typeof getPlace>>; rec: typeof e.rec } => !!e.found)
-    .sort((a, b) => b.rec.visitedAt.localeCompare(a.rec.visitedAt));
+    .sort((a, b) =>
+      (b.rec.visitDate ?? b.rec.visitedAt.slice(0, 10)).localeCompare(a.rec.visitDate ?? a.rec.visitedAt.slice(0, 10)),
+    );
 
   if (!loaded) return null;
 
@@ -35,11 +38,7 @@ export default function VisitedScreen() {
             {entries.length} {entries.length === 1 ? 'place' : 'places'} visited
           </Text>
           {entries.map(({ found, rec }) => {
-            const date = new Date(rec.visitedAt).toLocaleDateString(undefined, {
-              day: 'numeric',
-              month: 'short',
-              year: 'numeric',
-            });
+            const date = rec.visitDate ? formatDate(rec.visitDate) : 'no date';
             const photos = rec.photos.length
               ? ` · ${rec.photos.length} ${rec.photos.length === 1 ? 'photo' : 'photos'}`
               : '';
