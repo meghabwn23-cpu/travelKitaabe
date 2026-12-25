@@ -16,6 +16,7 @@ The first state covered is **Rajasthan**, with its top 10 places to visit.
   - things to explore
   - authentic things to buy there (local crafts, including GI-tagged products where they apply)
 - **Mark as visited:** save a place to your **Visited** list on the **My places** tab. It stays on the phone after the app is closed.
+- **Authentic things to buy:** a buying guide for every product on each place page, with a photo where a suitable free one was found, what it is, how to spot a fake, an approximate fair price in rupees and where to buy, plus a "Last checked" date and sources. Details not confirmed by an official or craft-body source say "Not confirmed".
 - **Practical details:** best time to visit, opening hours, entry fees for Indian and foreign visitors, and how long to spend, with the source and a "Last checked" date. Only details confirmed by official sources are shown; the rest say "Not confirmed".
 - **Get directions:** one button on each place page opens directions in Apple Maps or Google Maps. If the Google Maps app isn't installed, Google Maps opens in the browser.
 - **Want to visit:** save places you'd love to see to a **Want to visit** list, next to Visited on the **My places** tab. Marking a place as visited moves it off this list, so a place is never on both.
@@ -83,9 +84,11 @@ src/
     place/[placeId].tsx   Place page: details, visited button, photos
   components/PlaceRow.tsx A place row used in lists
   components/PracticalCard.tsx The practical details card
+  components/BuyingGuide.tsx   The Authentic things to buy guide
   data/places.ts          India › States › Places data
   data/photos.ts          Place photos and their credits (files in assets/places/)
   data/practical.ts       Practical details with their official sources
+  data/buyingGuide.ts     Buying guide details, sources and product photos (files in assets/buy/)
   lib/diary.ts            Travel diary rules (dates, notes, loading saved data)
   lib/wantToVisit.ts      Want to visit list rules
   lib/maps.ts             Apple Maps and Google Maps directions links
