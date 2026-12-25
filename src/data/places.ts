@@ -11,6 +11,8 @@ export type Place = {
   name: string;
   city: string;
   summary: string;
+  hook: string;
+  didYouKnow: string[];
   history: string[];
   explore: string[];
   buy: BuyItem[];
@@ -41,6 +43,8 @@ const rajasthan: State = {
       name: 'Amber Fort',
       city: 'Amer, near Jaipur',
       summary: 'A hilltop fort-palace of red sandstone and marble above Maota Lake.',
+      hook: "Climb up to a grand hilltop palace where walls covered in tiny mirrors sparkle like a starry sky.",
+      didYouKnow: ["Amer was the Kachwaha capital for more than a century before Jaipur was even built.", "The fort is part of a UNESCO World Heritage Site, along with five other Rajasthan hill forts."],
       history: [
         'Raja Man Singh I, a general in the Mughal emperor Akbar’s army, began building the fort in 1592 on the site of an older stronghold. His palace and the zenana (women’s quarters) are its oldest parts.',
         'Later rulers, notably Mirza Raja Jai Singh I in the 17th century, added the public halls, gardens and the mirrored Sheesh Mahal.',
@@ -75,6 +79,8 @@ const rajasthan: State = {
       name: 'Hawa Mahal',
       city: 'Jaipur',
       summary: 'The “Palace of Winds”, a honeycomb façade of pink sandstone in the old city.',
+      hook: "Stand in front of Jaipur’s pink “Palace of Winds” and count the windows. Spoiler: there are 953 of them!",
+      didYouKnow: ["Royal women watched festivals through the latticed windows without being seen.", "All those little windows let breezes flow through, which is how it got its name."],
       history: [
         'Maharaja Sawai Pratap Singh built Hawa Mahal in 1799. The architect is recorded as Lal Chand Ustad.',
         'Its five-storey front has 953 small windows (jharokhas) with fine latticework. They let the royal women watch festivals and street life without being seen.',
@@ -107,6 +113,8 @@ const rajasthan: State = {
       name: 'City Palace',
       city: 'Udaipur',
       summary: 'A vast palace complex rising above the east bank of Lake Pichola.',
+      hook: "A dreamy white palace floating above Lake Pichola, where Maharanas kept building for about 400 years.",
+      didYouKnow: ["Legend says a sage meditating on this hill told Udai Singh II to build his capital here.", "It’s really many palaces joined together, each added by a later Maharana."],
       history: [
         'Maharana Udai Singh II of Mewar began the palace in the mid-1500s, when he moved the Sisodia capital from Chittorgarh to the shores of Lake Pichola.',
         'Local tradition says a sage meditating on the hill advised him to build here. The spot is remembered in the Rai Angan (Royal Courtyard).',
@@ -139,6 +147,8 @@ const rajasthan: State = {
       name: 'Mehrangarh Fort',
       city: 'Jodhpur',
       summary: 'A towering fort on a rocky hill above the blue houses of Jodhpur.',
+      hook: "A giant fort towering over the blue city of Jodhpur. The views from the ramparts are breathtaking!",
+      didYouKnow: ["Rao Jodha founded both the fort and the city of Jodhpur in 1459.", "The fort stands on a hill about 120 metres above the city."],
       history: [
         'Rao Jodha, ruler of the Rathore clan, founded the fort in 1459 when he moved his capital from Mandore. He also founded the city of Jodhpur.',
         'The fort stands on a hill about 120 metres (400 feet) above the city. Most of the buildings you see today were added in the 17th century and later.',
@@ -172,6 +182,8 @@ const rajasthan: State = {
       name: 'Jaisalmer Fort',
       city: 'Jaisalmer',
       summary: 'The golden “Sonar Quila”, a living fort of yellow sandstone in the Thar Desert.',
+      hook: "A golden fort that glows like honey at sunset, and people still live inside it today!",
+      didYouKnow: ["Around 3,000 people live, work and run shops inside its walls.", "Seven carved Jain temples hide in its narrow lanes."],
       history: [
         'Rawal Jaisal, a Bhati Rajput ruler, founded the fort in 1156 (some sources say 1155) on Trikuta hill, moving from his older capital at Lodhruva.',
         'It is one of the few “living forts” in the world: around 3,000 people still live, work and run shops inside its walls.',
@@ -206,6 +218,8 @@ const rajasthan: State = {
       name: 'Chittorgarh Fort',
       city: 'Chittorgarh',
       summary: 'One of India’s largest forts, a symbol of Rajput courage and sacrifice.',
+      hook: "Walk through centuries of Rajput courage at one of the largest forts in India.",
+      didYouKnow: ["Rana Kumbha built the Vijay Stambh to celebrate a victory in the 1440s.", "After Akbar’s siege of 1567–68, Mewar’s capital moved to Udaipur."],
       history: [
         'The fort was the capital of Mewar for centuries. It stands on a hill about 180 metres high above the Berach river.',
         'It faced three famous sieges: by Alauddin Khalji in 1303, by Bahadur Shah of Gujarat in 1535, and by the Mughal emperor Akbar in 1567–68. The later sieges ended in jauhar, the mass self-immolation of the fort’s women.',
@@ -240,6 +254,8 @@ const rajasthan: State = {
       name: 'Ranthambore National Park',
       city: 'Sawai Madhopur',
       summary: 'One of the best places in India to see wild tigers, with a 1,000-year-old fort inside.',
+      hook: "Jungle, lakes, ancient ruins and, if you’re lucky, a tiger strolling right past your jeep!",
+      didYouKnow: ["Ranthambore was among India’s first nine Project Tiger reserves in 1973.", "There is a fort more than 1,000 years old inside the park."],
       history: [
         'The forests were once the private hunting grounds of the Maharajas of Jaipur.',
         'Ranthambore was among the first nine tiger reserves chosen when India launched Project Tiger in 1973. Its core area became a national park in 1980.',
@@ -272,6 +288,8 @@ const rajasthan: State = {
       name: 'Pushkar',
       city: 'Pushkar, near Ajmer',
       summary: 'A holy lakeside town of ghats and temples, home to a rare Brahma temple.',
+      hook: "A magical lakeside town of 52 ghats, glowing evening aartis and one of the world’s rare Brahma temples.",
+      didYouKnow: ["Legend says the lake formed where a lotus fell from Lord Brahma’s hand.", "Every Kartik month the town fills up for the famous Pushkar Camel Fair."],
       history: [
         'Pushkar is one of the oldest pilgrimage towns in India. Legend says the lake formed where a lotus fell from the hand of Lord Brahma.',
         'Its Brahma Temple is one of the very few temples in the world dedicated to Brahma, the Hindu creator god.',
@@ -305,6 +323,8 @@ const rajasthan: State = {
       name: 'Dilwara Temples',
       city: 'Mount Abu',
       summary: 'Five Jain temples famed for some of the finest marble carving in India.',
+      hook: "Plain on the outside, jaw-dropping on the inside: marble carved so finely it looks like lace.",
+      didYouKnow: ["The oldest temple, Vimal Vasahi, was built by 1031, almost 1,000 years ago.", "Photography isn’t allowed inside, so take the time to soak it all in."],
       history: [
         'The oldest, Vimal Vasahi, dedicated to Adinath, was built by 1031 by Vimal Shah, a minister of the Solanki (Chaulukya) king Bhima I of Gujarat.',
         'Luna Vasahi, dedicated to Neminath, was built around 1230 by the brothers Vastupala and Tejpala, ministers of the Vaghela ruler of Gujarat.',
@@ -334,6 +354,8 @@ const rajasthan: State = {
       name: 'Kumbhalgarh Fort',
       city: 'Rajsamand district, near Udaipur',
       summary: 'A mountain fort whose walls run for about 36 km through the Aravalli hills.',
+      hook: "Walk along the “Great Wall of India”, a fort wall that snakes about 36 km over the Aravalli hills.",
+      didYouKnow: ["Maharana Pratap, Mewar’s most famous warrior king, was born here in 1540.", "More than 300 old temples stand inside the fort walls."],
       history: [
         'Rana Kumbha of Mewar ordered the fort built in the 15th century; an inscription dates the start to 1448. It was designed by the architect Mandan.',
         'Its outer wall runs for about 36 km, which is why it is often called the “Great Wall of India”.',
