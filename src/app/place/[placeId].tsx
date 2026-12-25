@@ -1,40 +1,56 @@
 import { Image } from 'expo-image';
 import * as ImagePicker from 'expo-image-picker';
 import { Stack, useLocalSearchParams } from 'expo-router';
-import { ReactNode, useState } from 'react';
+import { ReactNode, useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
+  Linking,
   Pressable,
   ScrollView,
   StyleSheet,
   Text,
+  TextInput,
   View,
 } from 'react-native';
 
+import { placePhotos } from '@/data/photos';
 import { getPlace } from '@/data/places';
 import { formatMB, MAX_PHOTO_BYTES, photoUri, PhotoTooLargeError, savePhoto } from '@/lib/photos';
 import { colors } from '@/lib/theme';
 import { useVisited } from '@/lib/visited';
 
+const NOTE_MAX = 300;
+
 export default function PlaceScreen() {
   const { placeId } = useLocalSearchParams<{ placeId: string }>();
   const found = getPlace(placeId);
-  const { visited, markVisited, unmarkVisited, addPhoto, removePhoto } = useVisited();
+  const { visited, markVisited, unmarkVisited, addPhoto, removePhoto, setNote } = useVisited();
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ kind: 'error' | 'info'; text: string } | null>(null);
+  const record = found ? visited[found.place.id] : undefined;
+  const savedNote = record?.note ?? '';
+  const [draft, setDraft] = useState(savedNote);
+
+  // Keep the text box in step if the saved note changes (e.g. after loading).
+  useEffect(() => setDraft(savedNote), [savedNote]);
 
   if (!found) {
     return <Text style={styles.missing}>Place not found.</Text>;
   }
   const { place, state } = found;
-  const record = visited[place.id];
+  const photos = placePhotos[place.id] ?? [];
+  const hero = photos[0];
+  const gallery = photos.slice(1);
 
   const confirmUnmark = () => {
-    const photoNote = record?.photos.length
-      ? ` Your ${record.photos.length} memory ${record.photos.length === 1 ? 'photo' : 'photos'} will also be deleted.`
-      : '';
-    Alert.alert('Remove from visited?', `${place.name} will be removed from My visited places.${photoNote}`, [
+    const extras: string[] = [];
+    if (record?.photos.length) {
+      extras.push(`${record.photos.length} memory ${record.photos.length === 1 ? 'photo' : 'photos'}`);
+    }
+    if (record?.note) extras.push('your experience note');
+    const extraText = extras.length ? ` Your ${extras.join(' and ')} will also be deleted.` : '';
+    Alert.alert('Remove from visited?', `${place.name} will be removed from My visited places.${extraText}`, [
       { text: 'Cancel', style: 'cancel' },
       { text: 'Remove', style: 'destructive', onPress: () => unmarkVisited(place.id) },
     ]);
@@ -92,100 +108,197 @@ export default function PlaceScreen() {
     ]);
   };
 
+  const noteChanged = draft.trim() !== savedNote;
+
   return (
-    <ScrollView contentContainerStyle={styles.container} contentInsetAdjustmentBehavior="automatic">
+    <ScrollView
+      contentContainerStyle={styles.container}
+      contentInsetAdjustmentBehavior="automatic"
+      automaticallyAdjustKeyboardInsets
+      keyboardShouldPersistTaps="handled"
+    >
       <Stack.Screen options={{ title: place.name }} />
 
-      <Text style={styles.crumb}>
-        India › {state.name} › {place.city}
-      </Text>
-      <Text style={styles.title}>{place.name}</Text>
-      <Text style={styles.summary}>{place.summary}</Text>
-
-      {record ? (
-        <Pressable style={[styles.button, styles.visitedButton]} onPress={confirmUnmark}>
-          <Text style={[styles.buttonText, { color: colors.success }]}>
-            ✓ Visited on{' '}
-            {new Date(record.visitedAt).toLocaleDateString(undefined, {
-              day: 'numeric',
-              month: 'short',
-              year: 'numeric',
-            })}
-          </Text>
-          <Text style={styles.buttonHint}>Tap to remove</Text>
-        </Pressable>
-      ) : (
-        <Pressable
-          style={({ pressed }) => [styles.button, styles.markButton, pressed && { opacity: 0.8 }]}
-          onPress={() => markVisited(place.id)}
-        >
-          <Text style={[styles.buttonText, { color: '#fff' }]}>Mark as visited</Text>
-        </Pressable>
+      {/* Big photo at the top */}
+      {hero && (
+        <View style={styles.hero}>
+          <Image source={hero.source} style={StyleSheet.absoluteFill} contentFit="cover" transition={200} />
+          <View style={styles.heroShade} />
+          <View style={styles.heroText}>
+            <Text style={styles.heroCrumb}>
+              {state.name} › {place.city}
+            </Text>
+            <Text style={styles.heroTitle}>{place.name}</Text>
+          </View>
+        </View>
       )}
 
-      {record && (
-        <Section title="My memories">
-          <Text style={styles.note}>Add photos from your trip (optional, up to 5 MB each).</Text>
-          {message && (
-            <View style={[styles.message, message.kind === 'error' ? styles.messageError : styles.messageInfo]}>
-              <Text style={{ color: message.kind === 'error' ? colors.danger : colors.text, fontSize: 14 }}>
-                {message.text}
-              </Text>
-            </View>
-          )}
-          <View style={styles.grid}>
-            {record.photos.map((fileName) => (
-              <View key={fileName} style={styles.photoWrap}>
-                <Image source={{ uri: photoUri(place.id, fileName) }} style={styles.photo} contentFit="cover" />
-                <Pressable
-                  style={styles.deleteBtn}
-                  onPress={() => confirmDeletePhoto(fileName)}
-                  hitSlop={8}
-                  accessibilityLabel="Delete photo"
-                >
-                  <Text style={styles.deleteText}>✕</Text>
-                </Pressable>
-              </View>
-            ))}
-            <Pressable style={styles.addTile} onPress={pickPhotos} disabled={busy}>
-              {busy ? (
-                <ActivityIndicator color={colors.primary} />
-              ) : (
-                <>
-                  <Text style={styles.addPlus}>＋</Text>
-                  <Text style={styles.addText}>Add photos</Text>
-                </>
-              )}
+      <View style={styles.body}>
+        {!hero && (
+          <>
+            <Text style={styles.crumb}>
+              India › {state.name} › {place.city}
+            </Text>
+            <Text style={styles.title}>{place.name}</Text>
+          </>
+        )}
+
+        <Text style={styles.hook}>{place.hook}</Text>
+
+        {record ? (
+          <Pressable style={[styles.button, styles.visitedButton]} onPress={confirmUnmark}>
+            <Text style={[styles.buttonText, { color: colors.success }]}>
+              ✓ Visited on{' '}
+              {new Date(record.visitedAt).toLocaleDateString(undefined, {
+                day: 'numeric',
+                month: 'short',
+                year: 'numeric',
+              })}
+            </Text>
+            <Text style={styles.buttonHint}>Tap to remove</Text>
+          </Pressable>
+        ) : (
+          <>
+            <Pressable
+              style={({ pressed }) => [styles.button, styles.markButton, pressed && { opacity: 0.8 }]}
+              onPress={() => markVisited(place.id)}
+            >
+              <Text style={[styles.buttonText, { color: '#fff' }]}>Mark as visited</Text>
             </Pressable>
-          </View>
+            <Text style={styles.markHint}>Been here? Mark it to add your photos and experience.</Text>
+          </>
+        )}
+
+        {record && (
+          <Section title="📸 My memories">
+            <Text style={styles.note}>Add photos from your trip (optional, up to 5 MB each).</Text>
+            {message && (
+              <View style={[styles.message, message.kind === 'error' ? styles.messageError : styles.messageInfo]}>
+                <Text style={{ color: message.kind === 'error' ? colors.danger : colors.text, fontSize: 14 }}>
+                  {message.text}
+                </Text>
+              </View>
+            )}
+            <View style={styles.grid}>
+              {record.photos.map((fileName) => (
+                <View key={fileName} style={styles.photoWrap}>
+                  <Image source={{ uri: photoUri(place.id, fileName) }} style={styles.photo} contentFit="cover" />
+                  <Pressable
+                    style={styles.deleteBtn}
+                    onPress={() => confirmDeletePhoto(fileName)}
+                    hitSlop={8}
+                    accessibilityLabel="Delete photo"
+                  >
+                    <Text style={styles.deleteText}>✕</Text>
+                  </Pressable>
+                </View>
+              ))}
+              <Pressable style={styles.addTile} onPress={pickPhotos} disabled={busy}>
+                {busy ? (
+                  <ActivityIndicator color={colors.primary} />
+                ) : (
+                  <>
+                    <Text style={styles.addPlus}>＋</Text>
+                    <Text style={styles.addText}>Add photos</Text>
+                  </>
+                )}
+              </Pressable>
+            </View>
+          </Section>
+        )}
+
+        {record && (
+          <Section title="✍️ My experience">
+            <Text style={styles.note}>A few words about your visit (optional).</Text>
+            <TextInput
+              style={styles.noteInput}
+              value={draft}
+              onChangeText={setDraft}
+              placeholder="What did you love? Any tips for next time?"
+              placeholderTextColor={colors.muted}
+              multiline
+              maxLength={NOTE_MAX}
+              textAlignVertical="top"
+            />
+            <View style={styles.noteFooter}>
+              <Text style={styles.noteCount}>
+                {draft.length}/{NOTE_MAX}
+              </Text>
+              {noteChanged ? (
+                <Pressable style={styles.saveBtn} onPress={() => setNote(place.id, draft)}>
+                  <Text style={styles.saveText}>Save</Text>
+                </Pressable>
+              ) : savedNote ? (
+                <Text style={styles.savedText}>Saved ✓</Text>
+              ) : null}
+            </View>
+          </Section>
+        )}
+
+        <View style={styles.factCard}>
+          <Text style={styles.factTitle}>💡 Did you know?</Text>
+          {place.didYouKnow.map((fact, i) => (
+            <View key={i} style={styles.bulletRow}>
+              <Text style={styles.factBullet}>•</Text>
+              <Text style={styles.factText}>{fact}</Text>
+            </View>
+          ))}
+        </View>
+
+        <Section title="📜 History">
+          {place.history.map((p, i) => (
+            <Text key={i} style={styles.paragraph}>
+              {p}
+            </Text>
+          ))}
         </Section>
-      )}
 
-      <Section title="History">
-        {place.history.map((p, i) => (
-          <Text key={i} style={styles.paragraph}>
-            {p}
-          </Text>
-        ))}
-      </Section>
+        {gallery.length > 0 && (
+          <Section title="🖼️ Gallery">
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.galleryScroll}>
+              {gallery.map((photo, i) => (
+                <View key={i} style={styles.galleryItem}>
+                  <Image source={photo.source} style={styles.galleryImage} contentFit="cover" transition={200} />
+                  <Text style={styles.galleryCaption} numberOfLines={2}>
+                    {photo.caption}
+                  </Text>
+                </View>
+              ))}
+            </ScrollView>
+          </Section>
+        )}
 
-      <Section title="Things to explore">
-        {place.explore.map((item, i) => (
-          <View key={i} style={styles.bulletRow}>
-            <Text style={styles.bullet}>•</Text>
-            <Text style={styles.bulletText}>{item}</Text>
+        <Section title="🧭 Things to explore">
+          {place.explore.map((item, i) => (
+            <View key={i} style={styles.exploreRow}>
+              <View style={styles.exploreNum}>
+                <Text style={styles.exploreNumText}>{i + 1}</Text>
+              </View>
+              <Text style={styles.bulletText}>{item}</Text>
+            </View>
+          ))}
+        </Section>
+
+        <Section title="🛍️ Authentic things to buy">
+          {place.buy.map((item) => (
+            <View key={item.name} style={styles.buyCard}>
+              <Text style={styles.buyName}>{item.name}</Text>
+              <Text style={styles.buyDesc}>{item.description}</Text>
+            </View>
+          ))}
+        </Section>
+
+        {photos.length > 0 && (
+          <View style={styles.credits}>
+            <Text style={styles.creditsTitle}>Photo credits (Wikimedia Commons)</Text>
+            {photos.map((photo, i) => (
+              <Text key={i} style={styles.creditLine} onPress={() => Linking.openURL(photo.link)}>
+                {photo.caption}: {photo.credit}, {photo.license}
+              </Text>
+            ))}
           </View>
-        ))}
-      </Section>
-
-      <Section title="Authentic things to buy">
-        {place.buy.map((item) => (
-          <View key={item.name} style={styles.buyCard}>
-            <Text style={styles.buyName}>{item.name}</Text>
-            <Text style={styles.buyDesc}>{item.description}</Text>
-          </View>
-        ))}
-      </Section>
+        )}
+      </View>
     </ScrollView>
   );
 }
@@ -200,32 +313,84 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 }
 
 const styles = StyleSheet.create({
-  container: { padding: 16, paddingBottom: 40 },
+  container: { paddingBottom: 40 },
+  body: { padding: 16 },
   missing: { padding: 24, fontSize: 16, color: colors.muted },
+
+  hero: { height: 300, justifyContent: 'flex-end', backgroundColor: colors.border },
+  heroShade: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, backgroundColor: 'rgba(0,0,0,0.25)' },
+  heroText: { padding: 16, paddingTop: 40, backgroundColor: 'rgba(0,0,0,0.35)' },
+  heroCrumb: { fontSize: 13, color: '#FFE8D6', fontWeight: '600', letterSpacing: 0.3 },
+  heroTitle: { fontSize: 32, fontWeight: '800', color: '#fff', marginTop: 2 },
+
   crumb: { fontSize: 13, color: colors.muted },
   title: { fontSize: 28, fontWeight: '700', color: colors.text, marginTop: 4 },
-  summary: { fontSize: 16, color: colors.muted, marginTop: 6, lineHeight: 22 },
+  hook: {
+    fontSize: 18,
+    lineHeight: 26,
+    color: colors.text,
+    fontWeight: '500',
+    fontStyle: 'italic',
+    borderLeftWidth: 4,
+    borderLeftColor: colors.primary,
+    paddingLeft: 12,
+    marginTop: 4,
+  },
+
   button: { borderRadius: 14, paddingVertical: 14, alignItems: 'center', marginTop: 18 },
   markButton: { backgroundColor: colors.primary },
   visitedButton: { backgroundColor: colors.successSoft, borderWidth: 1, borderColor: '#BBF7D0' },
   buttonText: { fontSize: 17, fontWeight: '600' },
   buttonHint: { fontSize: 12, color: colors.muted, marginTop: 2 },
-  section: { marginTop: 26 },
-  sectionTitle: { fontSize: 20, fontWeight: '700', color: colors.text, marginBottom: 10 },
-  paragraph: { fontSize: 16, color: colors.text, lineHeight: 24, marginBottom: 10 },
-  bulletRow: { flexDirection: 'row', marginBottom: 8 },
-  bullet: { fontSize: 16, color: colors.primary, width: 18 },
+  markHint: { fontSize: 13, color: colors.muted, textAlign: 'center', marginTop: 6 },
+
+  section: { marginTop: 28 },
+  sectionTitle: { fontSize: 21, fontWeight: '800', color: colors.text, marginBottom: 12 },
+  paragraph: { fontSize: 16, color: colors.text, lineHeight: 25, marginBottom: 12 },
+
+  factCard: {
+    marginTop: 28,
+    backgroundColor: '#FFF7D6',
+    borderRadius: 16,
+    padding: 16,
+    borderWidth: 1,
+    borderColor: '#F5E2A0',
+  },
+  factTitle: { fontSize: 18, fontWeight: '800', color: '#7A5A00', marginBottom: 8 },
+  factBullet: { fontSize: 16, color: '#B88A00', width: 16 },
+  factText: { flex: 1, fontSize: 15, color: '#5C4400', lineHeight: 22 },
+
+  bulletRow: { flexDirection: 'row', marginBottom: 6 },
   bulletText: { flex: 1, fontSize: 16, color: colors.text, lineHeight: 22 },
+  exploreRow: { flexDirection: 'row', alignItems: 'flex-start', marginBottom: 12, gap: 10 },
+  exploreNum: {
+    width: 26,
+    height: 26,
+    borderRadius: 13,
+    backgroundColor: colors.primarySoft,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  exploreNumText: { fontSize: 13, fontWeight: '700', color: colors.primary },
+
+  galleryScroll: { marginHorizontal: -16, paddingLeft: 16 },
+  galleryItem: { width: 240, marginRight: 12 },
+  galleryImage: { width: 240, height: 170, borderRadius: 14, backgroundColor: colors.border },
+  galleryCaption: { fontSize: 13, color: colors.muted, marginTop: 6, lineHeight: 18 },
+
   buyCard: {
     backgroundColor: colors.card,
-    borderRadius: 12,
+    borderRadius: 14,
     borderWidth: 1,
     borderColor: colors.border,
-    padding: 12,
-    marginBottom: 8,
+    borderLeftWidth: 4,
+    borderLeftColor: colors.primary,
+    padding: 14,
+    marginBottom: 10,
   },
-  buyName: { fontSize: 16, fontWeight: '600', color: colors.text },
-  buyDesc: { fontSize: 14, color: colors.muted, marginTop: 3, lineHeight: 20 },
+  buyName: { fontSize: 16, fontWeight: '700', color: colors.text },
+  buyDesc: { fontSize: 14, color: colors.muted, marginTop: 4, lineHeight: 20 },
+
   note: { fontSize: 14, color: colors.muted, marginBottom: 10 },
   message: { borderRadius: 10, padding: 12, marginBottom: 10 },
   messageError: { backgroundColor: colors.dangerSoft },
@@ -258,4 +423,31 @@ const styles = StyleSheet.create({
   },
   addPlus: { fontSize: 26, color: colors.primary },
   addText: { fontSize: 13, color: colors.primary, marginTop: 2 },
+
+  noteInput: {
+    minHeight: 90,
+    backgroundColor: colors.card,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: 12,
+    padding: 12,
+    fontSize: 15,
+    color: colors.text,
+    lineHeight: 21,
+  },
+  noteFooter: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginTop: 8,
+    minHeight: 36,
+  },
+  noteCount: { fontSize: 12, color: colors.muted },
+  saveBtn: { backgroundColor: colors.primary, borderRadius: 10, paddingHorizontal: 18, paddingVertical: 8 },
+  saveText: { color: '#fff', fontWeight: '700', fontSize: 15 },
+  savedText: { color: colors.success, fontWeight: '600', fontSize: 14 },
+
+  credits: { marginTop: 32, paddingTop: 14, borderTopWidth: 1, borderTopColor: colors.border },
+  creditsTitle: { fontSize: 12, fontWeight: '700', color: colors.muted, marginBottom: 6 },
+  creditLine: { fontSize: 11, color: colors.muted, lineHeight: 16, marginBottom: 3 },
 });
