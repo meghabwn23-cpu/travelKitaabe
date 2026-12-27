@@ -8,13 +8,17 @@ It covers two states so far, **Rajasthan** and **Himachal Pradesh**, with 77 pla
 
 ## Features
 
-- **Browse by state:** places are organised as Country (India) › State › Town › Places, for example Himachal Pradesh › Jibhi › Jibhi Waterfall. Tap a state card on the Explore tab to see its towns, then tap a town to see its places.
+- **Browse by state:** places are organised as Country (India) › State › Town › Places, for example Himachal Pradesh › Jibhi › Jibhi Waterfall. Tap a state's photo card on the Explore tab to see its towns, then a town to see its places. Explore also has rows of towns to swipe through.
 - **Search:** find places by name, town or state.
+- **Categories:** filter every place by Forts, Palaces, Temples, Lakes, Nature or Culture.
+- **One-tap save:** tap the heart on any place to add it to **Want to visit**.
 - **Place pages:** each place shows:
-  - a big photo and an exciting opening line
+  - photos to swipe through, an exciting opening line and the opening hours
+  - **About**, **Plan** and **Shopping** tabs, plus **My diary** once visited
+  - Directions and Mark visited buttons that stay at the bottom of the screen
+  - a share button, and more places in the same town
   - "Did you know?" fun facts
   - its history
-  - a photo gallery
   - things to explore
   - authentic things to buy there (local crafts, including GI-tagged products where they apply)
 - **Mark as visited:** save a place to your **Visited** list on the **My places** tab. It stays on the phone after the app is closed.
@@ -44,7 +48,7 @@ It covers two states so far, **Rajasthan** and **Himachal Pradesh**, with 77 pla
 | Kumbhalgarh | Kumbhalgarh Fort, Kumbhalgarh Wildlife Sanctuary |
 | Ranakpur | Ranakpur Jain Temple |
 
-Place photos come from [Wikimedia Commons](https://commons.wikimedia.org) under free licences (Creative Commons or public domain). Each photo's author and licence are credited at the bottom of its place page and listed in `src/data/photos.ts`.
+Place photos come from [Wikimedia Commons](https://commons.wikimedia.org) under free licences (Creative Commons or public domain). Each photo's author and licence are credited under “Photo credits” at the bottom of its place page and listed in `src/data/photos.ts`.
 
 The history and facts were checked against public sources such as Wikipedia, Incredible India (Government of India), the Indian Culture portal and the Wildlife Institute of India. Where sources disagree on a date, the app gives a range or notes the difference.
 
