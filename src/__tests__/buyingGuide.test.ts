@@ -36,6 +36,12 @@ describe('buying guide', () => {
     }
   });
 
+  it('reuses confirmed details for the same product at another place in the state', () => {
+    const jagMandir = allPlaces.find((p) => p.id === 'jag-mandir')!;
+    const paintings = getBuyingGuide(jagMandir).find((g) => g.name === 'Miniature paintings');
+    expect(paintings?.market).not.toBeNull();
+  });
+
   it('credits every product photo', () => {
     for (const place of allPlaces) {
       for (const p of getBuyingGuide(place)) {

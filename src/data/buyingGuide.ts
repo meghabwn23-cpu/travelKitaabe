@@ -2,7 +2,7 @@
 // Only details found on official or craft-body sources are filled in; anything else
 // is left out and shows as "Not confirmed". Never guess a value here.
 
-import { getPlace, type Place } from './places';
+import { getPlace, type Place, placesIn } from './places';
 import { Fact, HIMACHAL_LAST_CHECKED, Source } from './practical';
 
 export type ProductPhoto = {
@@ -568,11 +568,19 @@ export const guideDetails: Record<string, Record<string, ProductDetails>> = {
   },
 };
 
+/** Details for a product: the place's own, or those of another place in the state with the same product. */
+function findDetails(place: Place, product: string): ProductDetails {
+  const own = guideDetails[place.id]?.[product];
+  if (own) return own;
+  const state = getPlace(place.id)?.state;
+  const match = state && placesIn(state).find((p) => guideDetails[p.id]?.[product]);
+  return match ? guideDetails[match.id][product] : {};
+}
+
 /** The buying guide for a place: every thing to buy, with details or "Not confirmed". */
 export function getBuyingGuide(place: Place): GuideProduct[] {
-  const details = guideDetails[place.id] ?? {};
   return place.buy.map((item) => {
-    const d = details[item.name] ?? {};
+    const d = findDetails(place, item.name);
     return {
       name: item.name,
       whatItIs: item.description,
