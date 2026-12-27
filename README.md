@@ -4,7 +4,7 @@
 
 An iOS travel guide app for exploring places in India, built with [Expo](https://expo.dev) and React Native. It runs in **Expo Go** and needs no login and no server: everything is stored on your phone.
 
-It covers two states so far, **Rajasthan** and **Himachal Pradesh**, with 21 places to visit, grouped by town.
+It covers two states so far, **Rajasthan** and **Himachal Pradesh**, with 77 places to visit, grouped by town.
 
 ## Features
 
@@ -33,15 +33,16 @@ It covers two states so far, **Rajasthan** and **Himachal Pradesh**, with 21 pla
 
 | Town | Places |
 |------|--------|
-| Jaipur | Amber Fort, Hawa Mahal |
-| Udaipur | City Palace |
-| Jodhpur | Mehrangarh Fort |
-| Jaisalmer | Jaisalmer Fort |
-| Chittorgarh | Chittorgarh Fort |
-| Sawai Madhopur | Ranthambore National Park |
-| Pushkar | Pushkar Lake and Brahma Temple |
-| Mount Abu | Dilwara Temples |
-| Kumbhalgarh | Kumbhalgarh Fort |
+| Jaipur | Amber Fort, Hawa Mahal, City Palace, Jantar Mantar, Jal Mahal, Nahargarh Fort, Jaigarh Fort, Albert Hall Museum, Birla Mandir, Galtaji Temple, Govind Dev Ji Temple, Panna Meena ka Kund, Royal Gaitor |
+| Udaipur | City Palace, Lake Pichola, Jag Mandir, Ambrai Ghat, Saheliyon ki Bari, Fateh Sagar Lake, Shri Manshapurna Karni Mata Temple, Jagdish Temple, Bagore ki Haveli, Monsoon Palace (Sajjangarh), Shilpgram, Moti Magri, Ahar Cenotaphs, Badi Lake |
+| Jodhpur | Mehrangarh Fort, Jaswant Thada, Umaid Bhawan Palace, Mandore Gardens, Ghanta Ghar and Sardar Market, Toorji ka Jhalra, Rao Jodha Desert Rock Park, Kaylana Lake |
+| Jaisalmer | Jaisalmer Fort, Patwon ki Haveli, Salim Singh ki Haveli, Nathmal ki Haveli, Gadisar Lake, Sam Sand Dunes, Bada Bagh, Kuldhara, Desert National Park, Tanot Mata Temple, Longewala War Memorial |
+| Chittorgarh | Chittorgarh Fort, Vijay Stambh, Rani Padmini’s Palace, Rana Kumbha Palace, Meera Temple, Kirti Stambh |
+| Sawai Madhopur | Ranthambore National Park, Ranthambore Fort, Trinetra Ganesh Temple |
+| Pushkar | Pushkar Lake and Brahma Temple, Savitri Temple, Pushkar Camel Fair |
+| Mount Abu | Dilwara Temples, Nakki Lake, Guru Shikhar, Achalgarh Fort, Adhar Devi Temple |
+| Kumbhalgarh | Kumbhalgarh Fort, Kumbhalgarh Wildlife Sanctuary |
+| Ranakpur | Ranakpur Jain Temple |
 
 Place photos come from [Wikimedia Commons](https://commons.wikimedia.org) under free licences (Creative Commons or public domain). Each photo's author and licence are credited at the bottom of its place page and listed in `src/data/photos.ts`.
 
