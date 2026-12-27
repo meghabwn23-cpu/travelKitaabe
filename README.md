@@ -4,7 +4,7 @@
 
 An iOS travel guide app for exploring places in India, built with [Expo](https://expo.dev) and React Native. It runs in **Expo Go** and needs no login and no server: everything is stored on your phone.
 
-The first state covered is **Rajasthan**, with its top 10 places to visit.
+It covers two states so far, **Rajasthan** and **Himachal Pradesh**, with 10 places to visit in each.
 
 ## Features
 
@@ -47,6 +47,21 @@ The first state covered is **Rajasthan**, with its top 10 places to visit.
 Place photos come from [Wikimedia Commons](https://commons.wikimedia.org) under free licences (Creative Commons or public domain). Each photo's author and licence are credited at the bottom of its place page and listed in `src/data/photos.ts`.
 
 The history and facts were checked against public sources such as Wikipedia, Incredible India (Government of India), the Indian Culture portal and the Wildlife Institute of India. Where sources disagree on a date, the app gives a range or notes the difference.
+
+## Places in Himachal Pradesh
+
+| # | Place | Location |
+|---|-------|----------|
+| 1 | The Ridge and Mall Road | Shimla |
+| 2 | Kalka–Shimla Railway | Kalka to Shimla |
+| 3 | Hadimba Temple | Manali |
+| 4 | Solang Valley | Near Manali |
+| 5 | Great Himalayan National Park | Kullu district |
+| 6 | Tsuglagkhang Complex | McLeod Ganj, Dharamshala |
+| 7 | Kangra Fort | Kangra |
+| 8 | Khajjiar | Near Dalhousie, Chamba district |
+| 9 | Key Monastery | Near Kaza, Spiti |
+| 10 | Chitkul | Baspa Valley, Kinnaur |
 
 ## Run it on your iPhone
 
