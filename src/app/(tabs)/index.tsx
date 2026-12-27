@@ -3,15 +3,18 @@ import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { PlaceRow } from '@/components/PlaceRow';
-import { india, searchPlaces } from '@/data/places';
+import { india, placesIn, searchPlaces } from '@/data/places';
 import { colors } from '@/lib/theme';
 import { useVisited } from '@/lib/visited';
+
+const countPlaces = (n: number) => `${n} ${n === 1 ? 'place' : 'places'} to visit`;
 
 export default function ExploreScreen() {
   const [query, setQuery] = useState('');
   const results = useMemo(() => searchPlaces(query), [query]);
   const searching = query.trim().length > 0;
   const [openStateId, setOpenStateId] = useState<string | null>(null);
+  const [openTownId, setOpenTownId] = useState<string | null>(null);
   const { isVisited, isWanted } = useVisited();
 
   return (
@@ -22,7 +25,7 @@ export default function ExploreScreen() {
     >
       <TextInput
         style={styles.search}
-        placeholder="Search places, cities or states"
+        placeholder="Search places, towns or states"
         placeholderTextColor={colors.muted}
         value={query}
         onChangeText={setQuery}
@@ -37,10 +40,10 @@ export default function ExploreScreen() {
             {results.length} {results.length === 1 ? 'result' : 'results'}
           </Text>
           {results.length === 0 && (
-            <Text style={styles.empty}>No places match “{query.trim()}”. Try another name or city.</Text>
+            <Text style={styles.empty}>No places match “{query.trim()}”. Try another name or town.</Text>
           )}
-          {results.map(({ place, state }) => (
-            <PlaceRow key={place.id} place={place} subtitle={`${place.city} · ${state.name}`} />
+          {results.map(({ place, town, state }) => (
+            <PlaceRow key={place.id} place={place} subtitle={`${town.name} · ${state.name}`} />
           ))}
         </View>
       ) : (
@@ -51,7 +54,10 @@ export default function ExploreScreen() {
             return (
               <View key={state.id} style={styles.stateCard}>
                 <Pressable
-                  onPress={() => setOpenStateId(open ? null : state.id)}
+                  onPress={() => {
+                    setOpenStateId(open ? null : state.id);
+                    setOpenTownId(null);
+                  }}
                   style={({ pressed }) => pressed && { opacity: 0.8 }}
                   accessibilityRole="button"
                   accessibilityState={{ expanded: open }}
@@ -61,36 +67,59 @@ export default function ExploreScreen() {
                   </Text>
                   <Text style={styles.stateTagline}>{state.tagline}</Text>
                   <View style={styles.dropdownRow}>
-                    <Text style={styles.stateCount}>{state.places.length} places to visit</Text>
+                    <Text style={styles.stateCount}>{state.towns.length} towns · {countPlaces(placesIn(state).length)}</Text>
                     <Text style={styles.stateCount}>{open ? '▲' : '▼'}</Text>
                   </View>
                 </Pressable>
                 {open && (
                   <View style={styles.dropdown}>
-                    {state.places.map((place, i) => (
-                      <Link
-                        key={place.id}
-                        href={{ pathname: '/place/[placeId]', params: { placeId: place.id } }}
-                        asChild
-                      >
-                        <Pressable
-                          style={({ pressed }) => [
-                            styles.dropdownItem,
-                            i > 0 && styles.dropdownDivider,
-                            pressed && { opacity: 0.6 },
-                          ]}
-                        >
-                          <View style={{ flex: 1 }}>
-                            <Text style={styles.dropdownName}>
-                              {i + 1}. {place.name}
-                              {isVisited(place.id) ? '  ✓' : isWanted(place.id) ? '  ♥' : ''}
-                            </Text>
-                            <Text style={styles.dropdownCity}>{place.city}</Text>
-                          </View>
-                          <Text style={styles.chevron}>›</Text>
-                        </Pressable>
-                      </Link>
-                    ))}
+                    {state.towns.map((town, i) => {
+                      const townOpen = openTownId === town.id;
+                      return (
+                        <View key={town.id} style={i > 0 && styles.dropdownDivider}>
+                          <Pressable
+                            onPress={() => setOpenTownId(townOpen ? null : town.id)}
+                            style={({ pressed }) => [styles.dropdownItem, pressed && { opacity: 0.6 }]}
+                            accessibilityRole="button"
+                            accessibilityState={{ expanded: townOpen }}
+                          >
+                            <View style={{ flex: 1 }}>
+                              <Text style={styles.townName}>{town.name}</Text>
+                              <Text style={styles.dropdownCity}>{countPlaces(town.places.length)}</Text>
+                            </View>
+                            <Text style={styles.townArrow}>{townOpen ? '▲' : '▼'}</Text>
+                          </Pressable>
+                          {townOpen &&
+                            town.places.map((place) => (
+                              <Link
+                                key={place.id}
+                                href={{ pathname: '/place/[placeId]', params: { placeId: place.id } }}
+                                asChild
+                              >
+                                <Pressable
+                                  style={({ pressed }) => [
+                                    styles.dropdownItem,
+                                    styles.placeItem,
+                                    styles.dropdownDivider,
+                                    pressed && { opacity: 0.6 },
+                                  ]}
+                                >
+                                  <View style={{ flex: 1 }}>
+                                    <Text style={styles.dropdownName}>
+                                      {place.name}
+                                      {isVisited(place.id) ? '  ✓' : isWanted(place.id) ? '  ♥' : ''}
+                                    </Text>
+                                    {place.city !== town.name && (
+                                      <Text style={styles.dropdownCity}>{place.city}</Text>
+                                    )}
+                                  </View>
+                                  <Text style={styles.chevron}>›</Text>
+                                </Pressable>
+                              </Link>
+                            ))}
+                        </View>
+                      );
+                    })}
                   </View>
                 )}
               </View>
@@ -138,6 +167,9 @@ const styles = StyleSheet.create({
   dropdown: { backgroundColor: colors.card, borderRadius: 12, marginTop: 14, overflow: 'hidden' },
   dropdownItem: { flexDirection: 'row', alignItems: 'center', paddingVertical: 12, paddingHorizontal: 14 },
   dropdownDivider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border },
+  townName: { fontSize: 17, fontWeight: '700', color: colors.text },
+  townArrow: { fontSize: 13, color: colors.muted },
+  placeItem: { paddingLeft: 28, backgroundColor: colors.background },
   dropdownName: { fontSize: 16, fontWeight: '600', color: colors.text },
   dropdownCity: { fontSize: 13, color: colors.muted, marginTop: 2 },
   chevron: { fontSize: 22, color: colors.muted },

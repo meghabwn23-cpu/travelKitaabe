@@ -1,8 +1,8 @@
-import { india } from '@/data/places';
+import { india, placesIn } from '@/data/places';
 import { PRACTICAL_LAST_CHECKED, practicalDetails, sources } from '@/data/practical';
 import { parseISODate } from '@/lib/diary';
 
-const allPlaces = india.states.flatMap((s) => s.places);
+const allPlaces = india.states.flatMap(placesIn);
 const FIELDS = ['bestTime', 'openingHours', 'feeIndian', 'feeForeign', 'timeNeeded'] as const;
 
 describe('practical details', () => {

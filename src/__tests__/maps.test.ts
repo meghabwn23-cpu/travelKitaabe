@@ -1,9 +1,9 @@
 import { Linking } from 'react-native';
 
-import { india } from '@/data/places';
+import { india, placesIn } from '@/data/places';
 import { appleMapsUrl, googleMapsAppUrl, googleMapsWebUrl, openDirections } from '@/lib/maps';
 
-const allPlaces = india.states.flatMap((s) => s.places);
+const allPlaces = india.states.flatMap(placesIn);
 const amber = allPlaces.find((p) => p.id === 'amber-fort')!.location;
 
 describe('map links', () => {
@@ -28,7 +28,7 @@ describe('place locations', () => {
     rajasthan: { lat: [23, 30.2], lng: [69.4, 78.3] },
     'himachal-pradesh': { lat: [30.3, 33.3], lng: [75.5, 79.1] },
   };
-  const located = india.states.flatMap((s) => s.places.map((p) => [p.id, s.id, p.location] as const));
+  const located = india.states.flatMap((s) => placesIn(s).map((p) => [p.id, s.id, p.location] as const));
 
   it.each(located)('%s is inside %s', (_id, stateId, loc) => {
     const box = boxes[stateId];

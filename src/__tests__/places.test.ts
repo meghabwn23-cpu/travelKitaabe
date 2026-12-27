@@ -1,12 +1,27 @@
 import { placePhotos } from '@/data/photos';
-import { getPlace, india, searchPlaces } from '@/data/places';
+import { getPlace, india, placesIn, searchPlaces } from '@/data/places';
 
-const allPlaces = india.states.flatMap((s) => s.places);
+const allPlaces = india.states.flatMap(placesIn);
 
 describe('place data', () => {
   it.each(['rajasthan', 'himachal-pradesh'])('has %s with 10 places', (stateId) => {
     const state = india.states.find((s) => s.id === stateId);
-    expect(state?.places).toHaveLength(10);
+    expect(placesIn(state!)).toHaveLength(10);
+  });
+
+  it.each(india.states.map((s) => [s.id, s] as const))('%s groups its places into named towns', (_id, state) => {
+    expect(state.towns.length).toBeGreaterThan(0);
+    expect(new Set(state.towns.map((t) => t.id)).size).toBe(state.towns.length);
+    for (const town of state.towns) {
+      expect(town.name).toBeTruthy();
+      expect(town.places.length).toBeGreaterThan(0);
+    }
+  });
+
+  it('knows the town and state of a place', () => {
+    const found = getPlace('hawa-mahal');
+    expect(found?.town.name).toBe('Jaipur');
+    expect(found?.state.name).toBe('Rajasthan');
   });
 
   it('gives every place a unique id', () => {
@@ -60,6 +75,11 @@ describe('search', () => {
   it('finds places by city', () => {
     const ids = searchPlaces('udaipur').map((r) => r.place.id);
     expect(ids).toContain('city-palace-udaipur');
+  });
+
+  it('finds every place in a town by the town name', () => {
+    const ids = searchPlaces('manali').map((r) => r.place.id);
+    expect(ids).toEqual(expect.arrayContaining(['hadimba-temple', 'solang-valley']));
   });
 
   it('finds every place by state name', () => {

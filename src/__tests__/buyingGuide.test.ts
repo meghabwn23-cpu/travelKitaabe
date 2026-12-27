@@ -1,8 +1,8 @@
-import { india } from '@/data/places';
+import { india, placesIn } from '@/data/places';
 import { GUIDE_LAST_CHECKED, getBuyingGuide, guideDetails, guideSources } from '@/data/buyingGuide';
 import { parseISODate } from '@/lib/diary';
 
-const allPlaces = india.states.flatMap((s) => s.places);
+const allPlaces = india.states.flatMap(placesIn);
 const FACTS = ['moreAbout', 'spotFake', 'priceRange', 'market'] as const;
 
 describe('buying guide', () => {

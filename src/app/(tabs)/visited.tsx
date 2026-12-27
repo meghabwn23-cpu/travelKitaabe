@@ -3,12 +3,11 @@ import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { PlaceRow } from '@/components/PlaceRow';
-import { getPlace, Place, State } from '@/data/places';
+import { type FoundPlace, getPlace } from '@/data/places';
 import { formatDate } from '@/lib/diary';
 import { colors } from '@/lib/theme';
 import { useVisited } from '@/lib/visited';
 
-type Found = { place: Place; state: State };
 type ListId = 'visited' | 'want';
 
 export default function MyPlacesScreen() {
@@ -17,14 +16,14 @@ export default function MyPlacesScreen() {
 
   const visitedEntries = Object.entries(visited)
     .map(([id, rec]) => ({ found: getPlace(id), rec }))
-    .filter((e): e is { found: Found; rec: typeof e.rec } => !!e.found)
+    .filter((e): e is { found: FoundPlace; rec: typeof e.rec } => !!e.found)
     .sort((a, b) =>
       (b.rec.visitDate ?? b.rec.visitedAt.slice(0, 10)).localeCompare(a.rec.visitDate ?? a.rec.visitedAt.slice(0, 10)),
     );
 
   const wantEntries = wantToVisit
     .map((e) => ({ found: getPlace(e.placeId), entry: e }))
-    .filter((e): e is { found: Found; entry: typeof e.entry } => !!e.found);
+    .filter((e): e is { found: FoundPlace; entry: typeof e.entry } => !!e.found);
 
   if (!loaded) return null;
 
@@ -60,7 +59,7 @@ export default function MyPlacesScreen() {
               <PlaceRow
                 key={found.place.id}
                 place={found.place}
-                subtitle={`${found.place.city} · Visited ${date}${photos}`}
+                subtitle={`${found.town.name} · Visited ${date}${photos}`}
               />
             );
           })
@@ -75,7 +74,7 @@ export default function MyPlacesScreen() {
         <>
           <Text style={styles.tip}>When you visit one, tap “Mark as visited” and it moves to Visited.</Text>
           {wantEntries.map(({ found }) => (
-            <PlaceRow key={found.place.id} place={found.place} />
+            <PlaceRow key={found.place.id} place={found.place} subtitle={`${found.town.name} · ${found.state.name}`} />
           ))}
         </>
       )}

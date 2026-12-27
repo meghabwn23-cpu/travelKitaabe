@@ -62,7 +62,7 @@ export default function PlaceScreen() {
   if (!found) {
     return <Text style={styles.missing}>Place not found.</Text>;
   }
-  const { place, state } = found;
+  const { place, town, state } = found;
   const wanted = isWanted(place.id);
   const photos = placePhotos[place.id] ?? [];
   const creditPhotos = [
@@ -223,7 +223,7 @@ export default function PlaceScreen() {
           <View style={styles.heroShade} />
           <View style={styles.heroText}>
             <Text style={styles.heroCrumb}>
-              {state.name} › {place.city}
+              {state.name} › {town.name}
             </Text>
             <Text style={styles.heroTitle}>{place.name}</Text>
           </View>
@@ -234,7 +234,7 @@ export default function PlaceScreen() {
         {!hero && (
           <>
             <Text style={styles.crumb}>
-              India › {state.name} › {place.city}
+              India › {state.name} › {town.name}
             </Text>
             <Text style={styles.title}>{place.name}</Text>
           </>
