@@ -4,7 +4,7 @@
 
 An iOS travel guide app for exploring places in India, built with [Expo](https://expo.dev) and React Native. It runs in **Expo Go** and needs no login and no server: everything is stored on your phone.
 
-It covers two states so far, **Rajasthan** and **Himachal Pradesh**, with 77 places to visit, grouped by town.
+It covers two states so far, **Rajasthan** and **Himachal Pradesh**, with 158 places to visit, grouped by town.
 
 ## Features
 
@@ -56,15 +56,32 @@ The history and facts were checked against public sources such as Wikipedia, Inc
 
 | Town | Places |
 |------|--------|
-| Shimla | The Ridge and Mall Road, Kalka–Shimla Railway |
-| Manali | Hadimba Temple, Solang Valley |
-| Banjar | Great Himalayan National Park |
-| Jibhi | Jibhi Waterfall |
-| McLeod Ganj | Tsuglagkhang Complex |
-| Kangra | Kangra Fort |
-| Dalhousie | Khajjiar |
-| Kaza | Key Monastery |
-| Sangla | Chitkul |
+| Shimla | The Ridge and Mall Road, Kalka–Shimla Railway, Jakhu Temple, Viceregal Lodge (Rashtrapati Niwas), Himachal State Museum, Gaiety Theatre, Annandale, Tara Devi Temple, Kufri, Mashobra, Naldehra |
+| Manali | Hadimba Temple, Solang Valley, Vashisht Temple and Hot Springs, Manu Temple, Jogini Falls, Rohtang Pass, Atal Tunnel, Bhrigu Lake, Jagatsukh |
+| Banjar | Great Himalayan National Park, Chehni Kothi |
+| Jibhi | Jibhi Waterfall, Jalori Pass and Serolsar Lake |
+| McLeod Ganj | Tsuglagkhang Complex, Bhagsunag Temple, Bhagsu Waterfall, Triund, St. John in the Wilderness Church, Dal Lake, Dharamshala, Kareri Lake |
+| Kangra | Kangra Fort, Bajreshwari Devi Temple, Masroor Rock Cut Temples, Jwala Ji Temple, Chamunda Devi Temple |
+| Dalhousie | Khajjiar, Dainkund Peak, Panchpula, St. John’s Church, St. Francis Church, Kalatop Wildlife Sanctuary |
+| Kaza | Key Monastery, Tabo Monastery, Dhankar Monastery, Kibber, Langza, Hikkim Post Office, Komic and Tangyud Monastery, Pin Valley National Park, Chandratal Lake |
+| Sangla | Chitkul, Kamru Fort |
+| Narkanda | Hatu Peak |
+| Sarahan | Bhimakali Temple |
+| Kasauli | Christ Church, Kasauli |
+| Chail | Chail Palace |
+| Naggar | Naggar Castle, Roerich Art Gallery |
+| Kullu | Raghunath Temple, Bijli Mahadev Temple, Kullu Dussehra (Dhalpur Ground) |
+| Kasol | Kasol Village, Manikaran, Kheerganga, Malana, Tosh |
+| Dharamshala | Norbulingka Institute, Dharamshala Cricket Stadium, War Memorial, Dharamshala, Gyuto Monastery |
+| Bir and Baijnath | Bir Billing, Baijnath Temple |
+| Chamba | Lakshmi Narayan Temples, Bhuri Singh Museum, Chamunda Devi Temple, Chamba, Chamera Lake |
+| Bharmour | Chaurasi Temples, Manimahesh Lake |
+| Lahaul | Sissu, Suraj Tal |
+| Kalpa | Kalpa Village |
+| Nako | Nako Lake, Nako Monastery |
+| Mandi | Bhootnath Temple, Panchvaktra Temple, Rewalsar Lake, Prashar Lake, Shikari Devi Temple, Barot |
+| Nahan and Renuka Ji | Renuka Lake |
+| Naina Devi | Naina Devi Temple |
 
 ## Run it on your iPhone
 
