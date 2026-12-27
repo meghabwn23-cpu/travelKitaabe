@@ -170,4 +170,11 @@ export const placePhotos: Record<string, PlacePhoto[]> = {
     { source: require('../../assets/places/chitkul-5.jpg'), caption: "Village houses below the snow line", credit: "Kaiho", license: "CC BY-SA 3.0", link: "https://commons.wikimedia.org/wiki/File:Houses_in_Chitkul_(close_up).JPG" },
     { source: require('../../assets/places/chitkul-6.jpg'), caption: "Last light on the peaks above Chitkul", credit: "Vishalnagula", license: "CC BY-SA 4.0", link: "https://commons.wikimedia.org/wiki/File:Snow_caps_at_chitkul_village.jpg" },
   ],
+  'jibhi-waterfall': [
+    { source: require('../../assets/places/jibhi-waterfall-1.jpg'), caption: "The waterfall and the pool at its foot", credit: "Rohan Pinto", license: "CC BY-SA 4.0", link: "https://commons.wikimedia.org/wiki/File:Jibhi_Waterfall,_Jibhi,_Himachal_Pradesh.jpg" },
+    { source: require('../../assets/places/jibhi-waterfall-2.jpg'), caption: "Looking up at the falls from the gorge", credit: "Bhavya445", license: "CC BY-SA 4.0", link: "https://commons.wikimedia.org/wiki/File:Jibhi_water_fall.jpg" },
+    { source: require('../../assets/places/jibhi-waterfall-3.jpg'), caption: "Stone steps and a footbridge on the way to the waterfall", credit: "Rohan Pinto", license: "CC BY-SA 4.0", link: "https://commons.wikimedia.org/wiki/File:Bridge_at_Jibhi_Waterfall.jpg" },
+    { source: require('../../assets/places/jibhi-waterfall-4.jpg'), caption: "An arched wooden bridge over the stream", credit: "SaurabhSetia", license: "CC BY-SA 4.0", link: "https://commons.wikimedia.org/wiki/File:Jibhi_Bridge.jpg" },
+    { source: require('../../assets/places/jibhi-waterfall-5.jpg'), caption: "The entrance gate", credit: "Rohan Pinto", license: "CC BY-SA 4.0", link: "https://commons.wikimedia.org/wiki/File:Jibhi_Waterfall_Gate.jpg" },
+  ],
 };

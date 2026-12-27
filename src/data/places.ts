@@ -664,6 +664,46 @@ const himachalPradesh: State = {
       ],
     },
     {
+      id: 'jibhi',
+      name: 'Jibhi',
+      places: [
+        {
+          id: 'jibhi-waterfall',
+          name: 'Jibhi Waterfall',
+          city: 'Jibhi, Banjar valley',
+          summary: 'A slender waterfall in a shady, fern-covered gorge close to Jibhi village.',
+          location: { lat: 31.586, lng: 77.3518, label: 'Jibhi Waterfall, near Jibhi village' },
+          hook: 'Follow the stream over little wooden bridges to a waterfall hidden among mossy rocks and ferns.',
+          didYouKnow: [
+            'The Pushpabhadra stream flows through Jibhi and joins the Tirthan River at Banjar.',
+            'The Tirthan River is protected by law in Himachal Pradesh as a free-flowing river.',
+          ],
+          history: [
+            'We found no reliable written history of the waterfall itself. It is a natural spot, and the sign on its gate carries the name of the Himachal Pradesh Forest Department.',
+            'Jibhi is part of the Banjar region of Kullu district. The region belongs to Seraj, a cultural area with its own dialect, Seraji.',
+            'Floods in 2023 destroyed a bridge at the waterfall.',
+          ],
+          explore: [
+            'The waterfall and the pool at its foot',
+            'The arched wooden footbridges over the stream',
+            'Chehni Kothi, the tower-like fort of the deity Shringa Rishi, in the Banjar area',
+            'Shoja, a quiet hamlet on the road to Jalori Pass',
+            'Jalori Pass, with wide views of snowy ranges and a day hike to Serolsar Lake',
+          ],
+          buy: [
+            {
+              name: 'Kullu shawls',
+              description: 'Handwoven woollen shawls with bright patterned bands at the ends. A GI-tagged craft of the Kullu Valley.',
+            },
+            {
+              name: 'Himachali caps',
+              description: 'Round woollen caps with a colourful patterned band, often woven in the Kullu Valley.',
+            },
+          ],
+        },
+      ],
+    },
+    {
       id: 'mcleod-ganj',
       name: 'McLeod Ganj',
       places: [

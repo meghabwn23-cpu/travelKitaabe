@@ -450,6 +450,7 @@ export const guideDetails: Record<string, Record<string, ProductDetails>> = {
     'Lahauli socks and gloves': { photo: himachaliSocksPhoto },
   },
   'great-himalayan-national-park': { 'Kullu shawls': kulluShawl },
+  'jibhi-waterfall': { 'Kullu shawls': kulluShawl },
   tsuglagkhang: {
     'Thangka paintings': {
       market: norbulingka,

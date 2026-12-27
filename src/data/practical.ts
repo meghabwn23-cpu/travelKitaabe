@@ -236,6 +236,15 @@ export const practicalDetails: Record<string, PracticalDetails> = {
     timeNeeded: null,
     note: 'You need a permit from the park before you enter. Multi-day trekkers must hire certified guides and porters, and some areas are closed to visitors, so check with the park first.',
   },
+  'jibhi-waterfall': {
+    lastChecked: HIMACHAL_LAST_CHECKED,
+    bestTime: null,
+    openingHours: null,
+    feeIndian: null,
+    feeForeign: null,
+    timeNeeded: null,
+    note: 'Floods destroyed a bridge here in 2023, so ask locally before going in the rainy season. Himachal Tourism says Jalori Pass, on the road from Shimla, is closed by snow from December to March.',
+  },
   tsuglagkhang: {
     lastChecked: HIMACHAL_LAST_CHECKED,
     bestTime: null,

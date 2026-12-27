@@ -4,9 +4,12 @@ import { getPlace, india, placesIn, searchPlaces } from '@/data/places';
 const allPlaces = india.states.flatMap(placesIn);
 
 describe('place data', () => {
-  it.each(['rajasthan', 'himachal-pradesh'])('has %s with 10 places', (stateId) => {
+  it.each([
+    ['rajasthan', 10],
+    ['himachal-pradesh', 11],
+  ])('has %s with %i places', (stateId, count) => {
     const state = india.states.find((s) => s.id === stateId);
-    expect(placesIn(state!)).toHaveLength(10);
+    expect(placesIn(state!)).toHaveLength(count);
   });
 
   it.each(india.states.map((s) => [s.id, s] as const))('%s groups its places into named towns', (_id, state) => {
@@ -22,6 +25,11 @@ describe('place data', () => {
     const found = getPlace('hawa-mahal');
     expect(found?.town.name).toBe('Jaipur');
     expect(found?.state.name).toBe('Rajasthan');
+  });
+
+  it('puts Jibhi Waterfall under Himachal Pradesh, then Jibhi', () => {
+    const found = getPlace('jibhi-waterfall');
+    expect([found?.state.name, found?.town.name]).toEqual(['Himachal Pradesh', 'Jibhi']);
   });
 
   it('gives every place a unique id', () => {
@@ -84,7 +92,7 @@ describe('search', () => {
 
   it('finds every place by state name', () => {
     expect(searchPlaces('rajasthan')).toHaveLength(10);
-    expect(searchPlaces('himachal')).toHaveLength(10);
+    expect(searchPlaces('himachal')).toHaveLength(11);
   });
 
   it('returns nothing for an empty search', () => {
