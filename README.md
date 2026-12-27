@@ -4,12 +4,12 @@
 
 An iOS travel guide app for exploring places in India, built with [Expo](https://expo.dev) and React Native. It runs in **Expo Go** and needs no login and no server: everything is stored on your phone.
 
-It covers two states so far, **Rajasthan** and **Himachal Pradesh**, with 10 places to visit in each.
+It covers two states so far, **Rajasthan** and **Himachal Pradesh**, with 21 places to visit, grouped by town.
 
 ## Features
 
-- **Browse by state:** places are organised as Country (India) › State › Places. Tap a state card on the Explore tab to open a dropdown of its places.
-- **Search:** find places by name, city or state.
+- **Browse by state:** places are organised as Country (India) › State › Town › Places, for example Himachal Pradesh › Jibhi › Jibhi Waterfall. Tap a state card on the Explore tab to see its towns, then tap a town to see its places.
+- **Search:** find places by name, town or state.
 - **Place pages:** each place shows:
   - a big photo and an exciting opening line
   - "Did you know?" fun facts
@@ -31,18 +31,17 @@ It covers two states so far, **Rajasthan** and **Himachal Pradesh**, with 10 pla
 
 ## Places in Rajasthan
 
-| # | Place | Location |
-|---|-------|----------|
-| 1 | Amber Fort | Amer, near Jaipur |
-| 2 | Hawa Mahal | Jaipur |
-| 3 | City Palace | Udaipur |
-| 4 | Mehrangarh Fort | Jodhpur |
-| 5 | Jaisalmer Fort | Jaisalmer |
-| 6 | Chittorgarh Fort | Chittorgarh |
-| 7 | Ranthambore National Park | Sawai Madhopur |
-| 8 | Pushkar | Pushkar, near Ajmer |
-| 9 | Dilwara Temples | Mount Abu |
-| 10 | Kumbhalgarh Fort | Rajsamand district, near Udaipur |
+| Town | Places |
+|------|--------|
+| Jaipur | Amber Fort, Hawa Mahal |
+| Udaipur | City Palace |
+| Jodhpur | Mehrangarh Fort |
+| Jaisalmer | Jaisalmer Fort |
+| Chittorgarh | Chittorgarh Fort |
+| Sawai Madhopur | Ranthambore National Park |
+| Pushkar | Pushkar Lake and Brahma Temple |
+| Mount Abu | Dilwara Temples |
+| Kumbhalgarh | Kumbhalgarh Fort |
 
 Place photos come from [Wikimedia Commons](https://commons.wikimedia.org) under free licences (Creative Commons or public domain). Each photo's author and licence are credited at the bottom of its place page and listed in `src/data/photos.ts`.
 
@@ -50,18 +49,17 @@ The history and facts were checked against public sources such as Wikipedia, Inc
 
 ## Places in Himachal Pradesh
 
-| # | Place | Location |
-|---|-------|----------|
-| 1 | The Ridge and Mall Road | Shimla |
-| 2 | Kalka–Shimla Railway | Kalka to Shimla |
-| 3 | Hadimba Temple | Manali |
-| 4 | Solang Valley | Near Manali |
-| 5 | Great Himalayan National Park | Kullu district |
-| 6 | Tsuglagkhang Complex | McLeod Ganj, Dharamshala |
-| 7 | Kangra Fort | Kangra |
-| 8 | Khajjiar | Near Dalhousie, Chamba district |
-| 9 | Key Monastery | Near Kaza, Spiti |
-| 10 | Chitkul | Baspa Valley, Kinnaur |
+| Town | Places |
+|------|--------|
+| Shimla | The Ridge and Mall Road, Kalka–Shimla Railway |
+| Manali | Hadimba Temple, Solang Valley |
+| Banjar | Great Himalayan National Park |
+| Jibhi | Jibhi Waterfall |
+| McLeod Ganj | Tsuglagkhang Complex |
+| Kangra | Kangra Fort |
+| Dalhousie | Khajjiar |
+| Kaza | Key Monastery |
+| Sangla | Chitkul |
 
 ## Run it on your iPhone
 
