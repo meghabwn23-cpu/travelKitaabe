@@ -11,6 +11,7 @@ travelKitaabe is an iOS travel guide app for India, built with Expo SDK 58, Expo
 - Start the app: `npx expo start`, then scan the QR code with the iPhone Camera. Both the computer and Expo Go must be signed in to the same Expo account.
 - Type check: `npx @expo/agent-cli typecheck` (or `npx tsc --noEmit`). Run it before every commit.
 - Tests: `npm test` (Jest with the `jest-expo` preset; tests live in `src/__tests__/`). Run them before every commit. `react-dom` is a dev dependency pinned to the React version only so npm can install the test tools.
+- Search eval: `npm run eval:search` scores search on the searches in `evals/searchQueries.ts`. Run it after changing search and add the score to `evals/README.md`. Never change a search or its answer just to raise the score.
 - Check the iOS bundle builds while the dev server is running: `curl -s -o /dev/null -w "%{http_code}\n" "http://localhost:8081/node_modules/expo-router/entry.bundle?platform=ios&dev=true"` should print `200`.
 - There is no Xcode on the development Mac, so there is no simulator. The user tests on their iPhone in Expo Go.
 - `npx @expo/agent-cli lint` currently fails to install ESLint (dependency conflict). If it adds `eslint` entries to `package.json` without installing them, remove those entries.

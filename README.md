@@ -145,6 +145,10 @@ npm run typecheck
 npm test
 ```
 
+## Search eval
+
+`npm run eval:search` scores search on 50 example searches. The scores so far are in [evals/README.md](evals/README.md).
+
 ## License
 
 See [LICENSE](LICENSE).
