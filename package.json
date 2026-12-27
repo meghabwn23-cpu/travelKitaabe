@@ -34,6 +34,7 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "test": "jest",
+    "eval:search": "jest --testMatch \"**/evals/search.eval.ts\"",
     "typecheck": "tsc --noEmit"
   },
   "private": true,
