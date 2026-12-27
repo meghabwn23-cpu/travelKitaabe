@@ -28,7 +28,7 @@ Commit and push regularly while working, so that no work is ever lost and any ea
 - If a push fails, say so and fix it. Work that is only on the laptop is not backed up.
 - To go back to an earlier version, use `git revert` so the history is kept. Ask before force-pushing, discarding uncommitted work, or making the repository public.
 
-The repository is private: https://github.com/meghabwn23-cpu/travelKitaabe
+The repository is public: https://github.com/meghabwn23-cpu/travelKitaabe
 
 ## Architecture
 
