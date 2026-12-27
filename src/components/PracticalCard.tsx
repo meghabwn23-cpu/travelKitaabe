@@ -40,7 +40,7 @@ export function PracticalCard({ placeId }: { placeId: string }) {
 
       <View style={styles.footer}>
         <Text style={styles.footerText}>
-          Last checked {formatDate(PRACTICAL_LAST_CHECKED)}. Hours and fees can change, so check before you go.
+          Last checked {formatDate(details.lastChecked ?? PRACTICAL_LAST_CHECKED)}. Hours and fees can change, so check before you go.
         </Text>
         {usedSources.length > 0 ? (
           <>

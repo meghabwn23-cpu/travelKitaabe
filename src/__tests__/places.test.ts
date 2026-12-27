@@ -4,9 +4,9 @@ import { getPlace, india, searchPlaces } from '@/data/places';
 const allPlaces = india.states.flatMap((s) => s.places);
 
 describe('place data', () => {
-  it('has Rajasthan with 10 places', () => {
-    const rajasthan = india.states.find((s) => s.id === 'rajasthan');
-    expect(rajasthan?.places).toHaveLength(10);
+  it.each(['rajasthan', 'himachal-pradesh'])('has %s with 10 places', (stateId) => {
+    const state = india.states.find((s) => s.id === stateId);
+    expect(state?.places).toHaveLength(10);
   });
 
   it('gives every place a unique id', () => {
@@ -64,6 +64,7 @@ describe('search', () => {
 
   it('finds every place by state name', () => {
     expect(searchPlaces('rajasthan')).toHaveLength(10);
+    expect(searchPlaces('himachal')).toHaveLength(10);
   });
 
   it('returns nothing for an empty search', () => {

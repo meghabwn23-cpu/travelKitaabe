@@ -7,7 +7,10 @@ const FIELDS = ['bestTime', 'openingHours', 'feeIndian', 'feeForeign', 'timeNeed
 
 describe('practical details', () => {
   it('has a valid last-checked date', () => {
-    expect(parseISODate(PRACTICAL_LAST_CHECKED)).toBeDefined();
+    expect(parseISODate(PRACTICAL_LAST_CHECKED)).toBeTruthy();
+    for (const d of Object.values(practicalDetails)) {
+      if (d.lastChecked) expect(parseISODate(d.lastChecked)).toBeTruthy();
+    }
   });
 
   it.each(allPlaces.map((p) => [p.id] as const))('%s has every field, confirmed or not', (id) => {

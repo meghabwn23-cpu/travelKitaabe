@@ -2,8 +2,8 @@
 // Only details found on official or craft-body sources are filled in; anything else
 // is left out and shows as "Not confirmed". Never guess a value here.
 
-import type { Place } from './places';
-import { Fact, Source } from './practical';
+import { getPlace, type Place } from './places';
+import { Fact, HIMACHAL_LAST_CHECKED, Source } from './practical';
 
 export type ProductPhoto = {
   source: number;
@@ -37,6 +37,11 @@ export type GuideProduct = {
 /** The day these details were last checked (YYYY-MM-DD). */
 export const GUIDE_LAST_CHECKED = '2026-12-25';
 
+/** The day a place's guide was checked. Himachal Pradesh was added and checked later. */
+export function guideLastChecked(placeId: string): string {
+  return getPlace(placeId)?.state.id === 'himachal-pradesh' ? HIMACHAL_LAST_CHECKED : GUIDE_LAST_CHECKED;
+}
+
 export const guideSources: Record<string, Source> = {
   'aiaca-blue-pottery': {
     name: 'All India Artisans and Craftworkers Welfare Association: Blue Pottery',
@@ -65,6 +70,42 @@ export const guideSources: Record<string, Source> = {
   'ii-molela': {
     name: 'Incredible India (Ministry of Tourism): Molela Clay Work',
     url: 'https://www.incredibleindia.gov.in/en/rajasthan/molela-clay-work',
+  },
+  'himcoste-gi': {
+    name: 'Himachal Pradesh Council for Science, Technology & Environment: GI products of Himachal Pradesh',
+    url: 'https://himcoste.hp.gov.in/Patent%20Information%20Centre/Pdf/GIs%20of%20H.P.pdf',
+  },
+  'aiaca-chamba-chappal': {
+    name: 'All India Artisans and Craftworkers Welfare Association: Chamba Chappal',
+    url: 'https://www.aiacaonline.org/craftkatha-pop-up/chamba-chappal',
+  },
+  'ii-shimla': {
+    name: 'Incredible India (Ministry of Tourism): Shimla',
+    url: 'https://www.incredibleindia.gov.in/en/himachal-pradesh/shimla',
+  },
+  'ii-manali': {
+    name: 'Incredible India (Ministry of Tourism): Manali',
+    url: 'https://www.incredibleindia.gov.in/en/himachal-pradesh/manali',
+  },
+  'ii-spiti': {
+    name: 'Incredible India (Ministry of Tourism): Spiti Valley',
+    url: 'https://www.incredibleindia.gov.in/en/himachal-pradesh/spiti-valley',
+  },
+  'ii-sangla': {
+    name: 'Incredible India (Ministry of Tourism): Sangla Valley',
+    url: 'https://www.incredibleindia.gov.in/en/himachal-pradesh/shimla/sangla-valley',
+  },
+  'ii-kangra': {
+    name: 'Incredible India (Ministry of Tourism): Kangra',
+    url: 'https://www.incredibleindia.gov.in/en/himachal-pradesh/kangra',
+  },
+  'ii-norbulingka': {
+    name: 'Incredible India (Ministry of Tourism): Norbulingka Institute',
+    url: 'https://www.incredibleindia.gov.in/en/himachal-pradesh/kangra/norbulingka-institute',
+  },
+  'kinnaur-culture': {
+    name: 'District Kinnaur, Government of Himachal Pradesh: Culture & Heritage',
+    url: 'https://hpkinnaur.nic.in/culture-heritage/',
   },
 };
 
@@ -101,6 +142,56 @@ const mojariPhoto = photo(
 const jaipurBlockPrints: Fact = {
   value: 'Jaipur is famous for its block-print textiles, including Sanganeri, Bagru and Dabu prints.',
   source: 'ii-jaipur',
+};
+
+// Himachal Pradesh details used by more than one place.
+const kangraTeaPhoto = photo(
+  require('../../assets/buy/kangra-tea.jpg'),
+  'A tea garden at Nagri in the Kangra Valley',
+  'UnpetitproleX',
+  'CC BY-SA 4.0',
+  'Tea_garden_at_Nagri_in_the_Kangra_Valley_of_Himachal_Pradesh,_India.jpg',
+);
+const himachaliSocksPhoto = photo(
+  require('../../assets/buy/himachali-socks.jpg'),
+  'Hand-knitted socks of the kind made in Lahaul–Spiti and Kullu',
+  'Rajani Gairshail',
+  'CC BY-SA 4.0',
+  'Hand-knitted_Himachali_socks,2.jpg',
+);
+const kulluShawl: ProductDetails = {
+  moreAbout: {
+    value:
+      'Look for the bands of bright patterns, about 2 to 7 cm wide, across each end of the shawl. It may be made of local, merino, angora, pashmina or yak wool, so ask which. The Kullu shawl got its GI tag in 2004.',
+    source: 'himcoste-gi',
+  },
+};
+const manaliMarkets: Fact = {
+  value: 'Manali’s markets, including Mall Road, Manu Market and the Himachal Emporium',
+  source: 'ii-manali',
+};
+const kulluShawlInManali: ProductDetails = { ...kulluShawl, market: manaliMarkets };
+const lakkarBazaar: ProductDetails = {
+  market: { value: 'Lakkar Bazaar in Shimla, known for its wooden crafts', source: 'ii-shimla' },
+};
+const shimlaWoollens: ProductDetails = {
+  market: {
+    value: 'Himachal Emporium in Shimla for local weaves and crafts, or the shops on Mall Road',
+    source: 'ii-shimla',
+  },
+};
+const kangraTea: ProductDetails = {
+  moreAbout: {
+    value:
+      'Real Kangra tea comes from the Kangra Valley and a few nearby areas, at about 900 to 1,400 metres. It won medals in London and Amsterdam in the late 1800s, and got its GI tag in 2012.',
+    source: 'himcoste-gi',
+  },
+  market: { value: 'The tea-growing area around Palampur, in the Kangra Valley', source: 'ii-kangra' },
+  photo: kangraTeaPhoto,
+};
+const norbulingka: Fact = {
+  value: 'Norbulingka Institute at Sidhpur, near Dharamshala, where you can watch artisans at work',
+  source: 'ii-norbulingka',
 };
 
 export const guideDetails: Record<string, Record<string, ProductDetails>> = {
@@ -338,6 +429,139 @@ export const guideDetails: Record<string, Record<string, ProductDetails>> = {
         'Unknown author',
         'Public domain',
         'A_gathering_at_the_Shrinathji_temple,_c.1880,_in_Mewar_style.jpg',
+      ),
+    },
+  },
+  'shimla-ridge': {
+    'Wooden crafts from Lakkar Bazaar': lakkarBazaar,
+    'Himachali caps': shimlaWoollens,
+    'Woollen shawls and scarves': shimlaWoollens,
+  },
+  'kalka-shimla-railway': {
+    'Himachali caps': shimlaWoollens,
+    'Wooden crafts from Lakkar Bazaar': lakkarBazaar,
+  },
+  'hadimba-temple': {
+    'Kullu shawls': kulluShawlInManali,
+    'Himachali caps': { market: manaliMarkets },
+  },
+  'solang-valley': {
+    'Kullu shawls': kulluShawlInManali,
+    'Lahauli socks and gloves': { photo: himachaliSocksPhoto },
+  },
+  'great-himalayan-national-park': { 'Kullu shawls': kulluShawl },
+  tsuglagkhang: {
+    'Thangka paintings': {
+      market: norbulingka,
+      photo: photo(
+        require('../../assets/buy/thangka-mcleodganj.jpg'),
+        'Buddhist wall hangings at the Tsuglagkhang Complex',
+        'Adam Jones',
+        'CC BY-SA 2.0',
+        'Detail_of_Buddhist_Wall_Hangings_-_Tsuglagkhang_Complex_-_McLeod_Ganj_-_Himachal_Pradesh_-_India_(26492933430).jpg',
+      ),
+    },
+    'Tibetan handicrafts': {
+      market: norbulingka,
+      photo: photo(
+        require('../../assets/buy/mcleodganj-handicrafts.jpg'),
+        'A handicrafts shop in McLeod Ganj',
+        'Wojciech Kocot',
+        'CC BY-SA 4.0',
+        'BirG084-Dharamsala.jpg',
+      ),
+    },
+    'Kangra tea': kangraTea,
+  },
+  'kangra-fort': {
+    'Kangra paintings': {
+      moreAbout: {
+        value:
+          'The style grew under the hill rulers of Guler, Kangra and Nurpur. It uses cool, fresh colours made from minerals and plants, with an enamel-like shine. It got its GI tag in 2012.',
+        source: 'himcoste-gi',
+      },
+      photo: photo(
+        require('../../assets/buy/kangra-painting.jpg'),
+        'A Kangra-style painting, mid-19th century, Honolulu Museum of Art',
+        'Unknown author',
+        'Public domain',
+        '\'Navodha\'_(Newlywed_Heroine),_anonymous,_Kangra_style,_mid-19th_century,_Honolulu_Museum_of_Art,_1085.1.JPG',
+      ),
+    },
+    'Kangra tea': kangraTea,
+  },
+  khajjiar: {
+    'Chamba rumal': {
+      moreAbout: {
+        value:
+          'It is made on hand-spun khaddar or fine muslin, with outlines drawn by painters trained in the Pahari style. It got its GI tag in 2007.',
+        source: 'himcoste-gi',
+      },
+      spotFake: {
+        value:
+          'Turn it over. The double satin stitch (dorukha tanka) makes the picture look the same on both sides, and no knots show in the thread.',
+        source: 'himcoste-gi',
+      },
+      photo: photo(
+        require('../../assets/buy/chamba-rumal.jpg'),
+        'An embroidered Chamba rumal, made as a ceremonial cover',
+        'Unknown artist',
+        'Public domain',
+        'Artist,_maker_unknown,_India_-_Ceremonial_Cover_(Chamba_Rumal)_-_Google_Art_Project.jpg',
+      ),
+    },
+    'Chamba chappal': {
+      moreAbout: {
+        value: 'A pair takes one or two days to make. The embroidery style comes from the Chamba rumal.',
+        source: 'aiaca-chamba-chappal',
+      },
+      spotFake: {
+        value:
+          'Look for fine chain-stitch embroidery done by hand, a natural leather sole with visible handwork, and even, traditional flower patterns.',
+        source: 'aiaca-chamba-chappal',
+      },
+    },
+  },
+  'key-monastery': {
+    'Spiti carpets and shawls': {
+      market: { value: 'Langza village, known for its handmade carpets, shawls and pottery', source: 'ii-spiti' },
+    },
+    'Spiti pottery': {
+      market: { value: 'Langza village, known for its handmade carpets, shawls and pottery', source: 'ii-spiti' },
+    },
+    'Lahauli socks and gloves': { photo: himachaliSocksPhoto },
+  },
+  chitkul: {
+    'Kinnauri shawls': {
+      moreAbout: {
+        value:
+          'The patterns are mostly geometric, with Buddhist symbols. Five colours stand for the elements: white for water, yellow for earth, red for fire, green for ether and blue for air. It got its GI tag in 2008.',
+        source: 'himcoste-gi',
+      },
+      market: { value: 'Batseri village, near Sangla', source: 'ii-sangla' },
+      photo: photo(
+        require('../../assets/buy/kinnauri-shawl.jpg'),
+        'A traditional woollen Kinnauri shawl',
+        'Rajani Gairshail',
+        'CC BY-SA 4.0',
+        'Kinnauri_woollen_shawl,_01.jpg',
+      ),
+    },
+    'Kinnauri caps': {
+      moreAbout: {
+        value: 'The cap is called a thepang in the local language, and both men and women wear it.',
+        source: 'kinnaur-culture',
+      },
+      market: { value: 'Batseri village, near Sangla', source: 'ii-sangla' },
+    },
+    'Chilgoza (pine nuts)': {
+      market: { value: 'Batseri village, near Sangla', source: 'ii-sangla' },
+      photo: photo(
+        require('../../assets/buy/chilgoza.jpg'),
+        'A cone of the chilgoza pine, which holds the nuts',
+        'Dr A. Rajasekaran',
+        'Public domain',
+        'Pinus_gerardiana_female_cone.jpg',
       ),
     },
   },

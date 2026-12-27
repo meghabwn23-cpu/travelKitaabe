@@ -23,12 +23,20 @@ describe('map links', () => {
 });
 
 describe('place locations', () => {
-  it.each(allPlaces.map((p) => [p.id, p.location] as const))('%s is inside Rajasthan', (_id, loc) => {
-    // Rough box around Rajasthan.
-    expect(loc.lat).toBeGreaterThan(23);
-    expect(loc.lat).toBeLessThan(30.2);
-    expect(loc.lng).toBeGreaterThan(69.4);
-    expect(loc.lng).toBeLessThan(78.3);
+  // Rough box around each state.
+  const boxes: Record<string, { lat: [number, number]; lng: [number, number] }> = {
+    rajasthan: { lat: [23, 30.2], lng: [69.4, 78.3] },
+    'himachal-pradesh': { lat: [30.3, 33.3], lng: [75.5, 79.1] },
+  };
+  const located = india.states.flatMap((s) => s.places.map((p) => [p.id, s.id, p.location] as const));
+
+  it.each(located)('%s is inside %s', (_id, stateId, loc) => {
+    const box = boxes[stateId];
+    expect(box).toBeDefined();
+    expect(loc.lat).toBeGreaterThan(box.lat[0]);
+    expect(loc.lat).toBeLessThan(box.lat[1]);
+    expect(loc.lng).toBeGreaterThan(box.lng[0]);
+    expect(loc.lng).toBeLessThan(box.lng[1]);
     expect(loc.label).toBeTruthy();
   });
 

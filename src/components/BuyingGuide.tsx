@@ -1,7 +1,7 @@
 import { Image } from 'expo-image';
 import { Linking, StyleSheet, Text, View } from 'react-native';
 
-import { GUIDE_LAST_CHECKED, GuideProduct, getBuyingGuide, guideSources } from '@/data/buyingGuide';
+import { GuideProduct, getBuyingGuide, guideLastChecked, guideSources } from '@/data/buyingGuide';
 import type { Place } from '@/data/places';
 import { Fact } from '@/data/practical';
 import { formatDate } from '@/lib/diary';
@@ -52,7 +52,7 @@ export function BuyingGuide({ place }: { place: Place }) {
       ))}
 
       <Text style={styles.footer}>
-        Prices are approximate. Last checked {formatDate(GUIDE_LAST_CHECKED)}.
+        Prices are approximate. Last checked {formatDate(guideLastChecked(place.id))}.
         {sources.length === 0 ? ' No official source confirmed these details yet.' : ' Sources (tap to open):'}
       </Text>
       {sources.map((id) => (
