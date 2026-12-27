@@ -8,7 +8,7 @@ const allPlaces = india.states.flatMap(placesIn);
 describe('place data', () => {
   it.each([
     ['rajasthan', 66],
-    ['himachal-pradesh', 11],
+    ['himachal-pradesh', 92],
   ])('has %s with %i places', (stateId, count) => {
     const state = india.states.find((s) => s.id === stateId);
     expect(placesIn(state!)).toHaveLength(count);
@@ -43,6 +43,14 @@ describe('place data', () => {
     expect(names('jaisalmer')).toEqual(expect.arrayContaining(['longewala', 'tanot-mata', 'sam-sand-dunes']));
   });
 
+  it('has the main sights of Shimla, Manali and Spiti', () => {
+    const names = (townId: string) =>
+      india.states.flatMap((s) => s.towns).find((t) => t.id === townId)!.places.map((p) => p.id);
+    expect(names('shimla')).toEqual(expect.arrayContaining(['shimla-ridge', 'jakhu-temple', 'viceregal-lodge', 'kufri']));
+    expect(names('manali')).toEqual(expect.arrayContaining(['hadimba-temple', 'solang-valley', 'vashisht', 'rohtang-pass']));
+    expect(names('kaza')).toEqual(expect.arrayContaining(['key-monastery', 'tabo-monastery', 'chandratal']));
+  });
+
   it('gives every place a unique id', () => {
     const ids = allPlaces.map((p) => p.id);
     expect(new Set(ids).size).toBe(ids.length);
@@ -62,13 +70,15 @@ describe('place data', () => {
 
 describe('place photos', () => {
   // No suitable free photo found yet; the place page shows a plain title instead.
-  const NO_PHOTO_YET = ['adhar-devi'];
+  const NO_PHOTO_YET = ['adhar-devi', 'panchpula', 'st-francis-church-dalhousie'];
+  // Only one suitable free photo found, so there is no gallery.
+  const ONE_PHOTO = ['war-memorial-dharamshala', 'nako-monastery'];
 
   it.each(allPlaces.filter((p) => !NO_PHOTO_YET.includes(p.id)).map((p) => [p.id] as const))('%s has a main photo and up to 5 gallery photos', (id) => {
     const photos = placePhotos[id];
     expect(photos).toBeDefined();
     const gallery = photos.length - 1;
-    expect(gallery).toBeGreaterThanOrEqual(1);
+    expect(gallery).toBeGreaterThanOrEqual(ONE_PHOTO.includes(id) ? 0 : 1);
     expect(gallery).toBeLessThanOrEqual(5);
   });
 
@@ -106,7 +116,7 @@ describe('search', () => {
 
   it('finds every place by state name', () => {
     expect(searchPlaces('rajasthan')).toHaveLength(66);
-    expect(searchPlaces('himachal')).toHaveLength(11);
+    expect(searchPlaces('himachal')).toHaveLength(92);
   });
 
   it('returns nothing for an empty search', () => {
