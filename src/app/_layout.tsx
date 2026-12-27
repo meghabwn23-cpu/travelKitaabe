@@ -17,6 +17,8 @@ export default function RootLayout() {
         }}
       >
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="state/[stateId]" options={{ title: '' }} />
+        <Stack.Screen name="town/[townId]" options={{ title: '' }} />
         <Stack.Screen name="place/[placeId]" options={{ title: '' }} />
       </Stack>
     </VisitedProvider>

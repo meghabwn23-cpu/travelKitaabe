@@ -1,37 +1,33 @@
 import { Link } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { CoverImage } from '@/components/CoverImage';
+import { SaveButton } from '@/components/SaveButton';
+import { mainPhoto } from '@/data/covers';
 import type { Place } from '@/data/places';
 import { colors } from '@/lib/theme';
-import { useVisited } from '@/lib/visited';
 
-export function PlaceRow({ place, subtitle }: { place: Place; subtitle?: string }) {
-  const { isVisited, isWanted } = useVisited();
-  const visited = isVisited(place.id);
-  const wanted = !visited && isWanted(place.id);
+/** Compact row with a small photo, for search results and My places. */
+export function PlaceRow({ place, subtitle }: { place: Place; subtitle: string }) {
   return (
-    <Link href={{ pathname: '/place/[placeId]', params: { placeId: place.id } }} asChild>
-      <Pressable style={({ pressed }) => [styles.row, pressed && styles.pressed]}>
-        <View style={{ flex: 1 }}>
-          <Text style={styles.name}>{place.name}</Text>
-          <Text style={styles.sub}>{subtitle ?? place.city}</Text>
-          <Text style={styles.summary} numberOfLines={2}>
-            {place.summary}
-          </Text>
-        </View>
-        {visited && (
-          <View style={styles.badge}>
-            <Text style={styles.badgeText}>✓ Visited</Text>
+    <View style={styles.row}>
+      <Link href={{ pathname: '/place/[placeId]', params: { placeId: place.id } }} asChild>
+        <Pressable style={styles.link} accessibilityRole="button">
+          <View style={styles.photo}>
+            <CoverImage photo={mainPhoto(place.id)} />
           </View>
-        )}
-        {wanted && (
-          <View style={[styles.badge, styles.wantBadge]}>
-            <Text style={[styles.badgeText, styles.wantBadgeText]}>♥ Want</Text>
+          <View style={styles.text}>
+            <Text style={styles.name} numberOfLines={2}>
+              {place.name}
+            </Text>
+            <Text style={styles.sub} numberOfLines={2}>
+              {subtitle}
+            </Text>
           </View>
-        )}
-        <Text style={styles.chevron}>›</Text>
-      </Pressable>
-    </Link>
+        </Pressable>
+      </Link>
+      <SaveButton place={place} />
+    </View>
   );
 }
 
@@ -40,25 +36,16 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: colors.card,
-    borderRadius: 14,
-    padding: 14,
-    marginBottom: 10,
+    borderRadius: 16,
     borderWidth: 1,
     borderColor: colors.border,
-    gap: 8,
+    marginBottom: 10,
+    paddingRight: 10,
+    overflow: 'hidden',
   },
-  pressed: { opacity: 0.7 },
-  name: { fontSize: 17, fontWeight: '600', color: colors.text },
-  sub: { fontSize: 13, color: colors.primary, marginTop: 2 },
-  summary: { fontSize: 14, color: colors.muted, marginTop: 4 },
-  badge: {
-    backgroundColor: colors.successSoft,
-    borderRadius: 10,
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-  },
-  badgeText: { fontSize: 12, color: colors.success, fontWeight: '600' },
-  wantBadge: { backgroundColor: colors.primarySoft },
-  wantBadgeText: { color: colors.primary },
-  chevron: { fontSize: 24, color: colors.muted },
+  link: { flex: 1, flexDirection: 'row', alignItems: 'center' },
+  photo: { width: 88, height: 88, backgroundColor: colors.border },
+  text: { flex: 1, paddingHorizontal: 12 },
+  name: { fontSize: 16, fontWeight: '700', color: colors.text },
+  sub: { fontSize: 13, color: colors.muted, marginTop: 3 },
 });

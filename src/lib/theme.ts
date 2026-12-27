@@ -11,3 +11,8 @@ export const colors = {
   danger: '#B91C1C',
   dangerSoft: '#FEE2E2',
 };
+
+/** The dark fade behind white text on photos. */
+export const photoFade = ['transparent', 'rgba(20,10,4,0.82)'] as const;
+
+export const countOf = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;

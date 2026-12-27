@@ -68,7 +68,7 @@ export default function MyPlacesScreen() {
         <Empty
           icon="💭"
           title="Your Want to visit list is empty"
-          text="Dreaming of a trip? Open any place and tap “♡ Want to visit” to save it here."
+          text="Dreaming of a trip? Open any place and tap its heart to save it here."
         />
       ) : (
         <>

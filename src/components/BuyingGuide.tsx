@@ -28,7 +28,7 @@ export function BuyingGuide({ place }: { place: Place }) {
 
   return (
     <View style={styles.wrap}>
-      <Text style={styles.title}>🛍️ Authentic things to buy</Text>
+      <Text style={styles.title}>Authentic things to buy</Text>
       {products.map((p) => (
         <View key={p.name} style={styles.card}>
           {p.photo && (
@@ -65,7 +65,7 @@ export function BuyingGuide({ place }: { place: Place }) {
 }
 
 const styles = StyleSheet.create({
-  wrap: { marginTop: 24 },
+  wrap: { marginBottom: 20 },
   title: { fontSize: 20, fontWeight: '800', color: colors.text, marginBottom: 10 },
   card: {
     backgroundColor: colors.card,

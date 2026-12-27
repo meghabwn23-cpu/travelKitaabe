@@ -69,10 +69,17 @@ export function placesIn(state: State): Place[] {
   return state.towns.flatMap((town) => town.places);
 }
 
-function everyPlace(): FoundPlace[] {
+export function everyPlace(): FoundPlace[] {
   return india.states.flatMap((state) =>
     state.towns.flatMap((town) => town.places.map((place) => ({ place, town, state }))),
   );
+}
+
+export function getTown(townId: string): { town: Town; state: State } | undefined {
+  for (const state of india.states) {
+    const town = state.towns.find((t) => t.id === townId);
+    if (town) return { town, state };
+  }
 }
 
 export function getPlace(placeId: string): FoundPlace | undefined {

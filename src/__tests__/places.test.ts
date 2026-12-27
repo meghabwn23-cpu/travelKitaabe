@@ -1,5 +1,7 @@
 import { placePhotos } from '@/data/photos';
-import { getPlace, india, placesIn, searchPlaces } from '@/data/places';
+import { categories, placesInCategory } from '@/data/categories';
+import { stateCover, townCover } from '@/data/covers';
+import { everyPlace, getPlace, getTown, india, placesIn, searchPlaces } from '@/data/places';
 
 const allPlaces = india.states.flatMap(placesIn);
 
@@ -109,5 +111,24 @@ describe('search', () => {
 
   it('returns nothing for an empty search', () => {
     expect(searchPlaces('   ')).toEqual([]);
+  });
+});
+
+describe('browsing', () => {
+  it('gives every place exactly one category', () => {
+    const listed = categories.flatMap((c) => placesInCategory(c.id).map(({ place }) => place.id)).sort();
+    expect(listed).toEqual(everyPlace().map(({ place }) => place.id).sort());
+  });
+
+  it('has unique town ids, and a cover photo for every town and state', () => {
+    const towns = india.states.flatMap((s) => s.towns);
+    expect(new Set(towns.map((t) => t.id)).size).toBe(towns.length);
+    for (const state of india.states) {
+      expect(stateCover(state)).toBeDefined();
+      for (const town of state.towns) {
+        expect(getTown(town.id)).toEqual({ town, state });
+        expect(townCover(town)).toBeDefined();
+      }
+    }
   });
 });

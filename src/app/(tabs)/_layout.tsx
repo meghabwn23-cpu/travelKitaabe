@@ -1,11 +1,7 @@
 import { Tabs } from 'expo-router';
-import { ColorValue, Text } from 'react-native';
 
+import { Icon } from '@/components/Icon';
 import { colors } from '@/lib/theme';
-
-function TabIcon({ symbol, color }: { symbol: string; color: ColorValue }) {
-  return <Text style={{ fontSize: 22, color }}>{symbol}</Text>;
-}
 
 export default function TabLayout() {
   return (
@@ -22,7 +18,7 @@ export default function TabLayout() {
         options={{
           title: 'Explore',
           headerTitle: 'travelKitaabe',
-          tabBarIcon: ({ color }) => <TabIcon symbol="🧭" color={color} />,
+          tabBarIcon: ({ color }) => <Icon name="explore" size={24} color={color} />,
         }}
       />
       <Tabs.Screen
@@ -30,7 +26,7 @@ export default function TabLayout() {
         options={{
           title: 'My places',
           tabBarLabel: 'My places',
-          tabBarIcon: ({ color }) => <TabIcon symbol="📍" color={color} />,
+          tabBarIcon: ({ color }) => <Icon name="heartFill" size={24} color={color} />,
         }}
       />
     </Tabs>
